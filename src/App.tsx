@@ -19,6 +19,55 @@ interface RomanticPhoto {
   desc: string
 }
 
+interface Song {
+  id: string
+  title: string
+  artist: string
+  subtitle: string
+  label: string
+  poster: string
+  audioSrc: string
+}
+
+const PLAYLIST: Song[] = [
+  {
+    id: 'song-1',
+    title: 'Apna Bana Le',
+    artist: 'Arijit Singh & Sachin-Jigar',
+    subtitle: 'Soulful declaration of eternal love & sacred union',
+    label: 'Our Special Song',
+    poster: '/assets/romantic-1.png',
+    audioSrc: '/assets/bollywood-love-song.mp3'
+  },
+  {
+    id: 'song-2',
+    title: 'Raataan Lambiyan',
+    artist: 'Jubin Nautiyal & Asees Kaur',
+    subtitle: 'Nights of timeless romance and tender longing',
+    label: "Groom's Favourite",
+    poster: '/assets/romantic-2.png',
+    audioSrc: '/assets/raataan-lambiyan.mp3'
+  },
+  {
+    id: 'song-3',
+    title: 'Mangal Shehnai & Sitar',
+    artist: 'Royal Wedding Ensemble',
+    subtitle: 'Auspicious classical melodies welcoming the divine moments',
+    label: "Bride's Favourite",
+    poster: '/assets/romantic-3.png',
+    audioSrc: '/assets/wedding-shehnai.mp3'
+  },
+  {
+    id: 'song-4',
+    title: 'Kesariya Prem Dhun',
+    artist: 'Arijit Singh & Pritam',
+    subtitle: 'Warm golden symphony celebrating two souls becoming one',
+    label: "Both's Favourite",
+    poster: '/assets/romantic-4.png',
+    audioSrc: '/assets/kesariya-love-tune.mp3'
+  }
+]
+
 export default function App() {
   const stageFrameRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -131,6 +180,100 @@ export default function App() {
 
   const isUserMutedRef = useRef(false)
 
+  const [currentSongIndex, setCurrentSongIndex] = useState(0)
+  const [currentTime, setCurrentTime] = useState(0)
+  const [duration, setDuration] = useState(0)
+  const [volume, setVolume] = useState(0.85)
+  const [isMuted, setIsMuted] = useState(false)
+  const [isPlayerModalOpen, setIsPlayerModalOpen] = useState(false)
+
+  const currentSong = PLAYLIST[currentSongIndex]
+
+  const formatTime = (secs: number) => {
+    if (isNaN(secs) || secs < 0) return '0:00'
+    const m = Math.floor(secs / 60)
+    const s = Math.floor(secs % 60)
+    return `${m}:${s < 10 ? '0' : ''}${s}`
+  }
+
+  const playSong = (index: number) => {
+    const audio = audioRef.current
+    if (!audio) return
+    setCurrentSongIndex(index)
+    audio.src = PLAYLIST[index].audioSrc
+    audio.currentTime = 0
+    isUserMutedRef.current = false
+    audio.play().then(() => {
+      setIsPlayingAudio(true)
+      showToast(`Playing ${PLAYLIST[index].title} 🎵`)
+    }).catch(() => {})
+  }
+
+  const playNextSong = () => {
+    setCurrentSongIndex((prev) => {
+      const next = (prev + 1) % PLAYLIST.length
+      const audio = audioRef.current
+      if (audio) {
+        audio.src = PLAYLIST[next].audioSrc
+        audio.currentTime = 0
+        audio.play().then(() => {
+          setIsPlayingAudio(true)
+          showToast(`Playing ${PLAYLIST[next].title} 🎵`)
+        }).catch(() => {})
+      }
+      return next
+    })
+  }
+
+  const playPrevSong = () => {
+    const audio = audioRef.current
+    if (audio && audio.currentTime > 3) {
+      audio.currentTime = 0
+      return
+    }
+    setCurrentSongIndex((prev) => {
+      const next = (prev - 1 + PLAYLIST.length) % PLAYLIST.length
+      const audio = audioRef.current
+      if (audio) {
+        audio.src = PLAYLIST[next].audioSrc
+        audio.currentTime = 0
+        audio.play().then(() => {
+          setIsPlayingAudio(true)
+          showToast(`Playing ${PLAYLIST[next].title} 🎵`)
+        }).catch(() => {})
+      }
+      return next
+    })
+  }
+
+  const handleSeek = (time: number) => {
+    const audio = audioRef.current
+    if (!audio) return
+    audio.currentTime = time
+    setCurrentTime(time)
+  }
+
+  const handleVolumeChange = (val: number) => {
+    const audio = audioRef.current
+    setVolume(val)
+    if (audio) audio.volume = val
+    if (val === 0) setIsMuted(true)
+    else setIsMuted(false)
+  }
+
+  const toggleMute = () => {
+    const audio = audioRef.current
+    if (isMuted) {
+      setIsMuted(false)
+      const restored = volume > 0 ? volume : 0.85
+      setVolume(restored)
+      if (audio) audio.volume = restored
+    } else {
+      setIsMuted(true)
+      if (audio) audio.volume = 0
+    }
+  }
+
   // Play music on load & on first user gesture with state synchronization
   useEffect(() => {
     const audio = audioRef.current
@@ -138,10 +281,17 @@ export default function App() {
 
     const handlePlay = () => setIsPlayingAudio(true)
     const handlePause = () => setIsPlayingAudio(false)
+    const handleTimeUpdate = () => setCurrentTime(audio.currentTime)
+    const handleLoadedMetadata = () => setDuration(audio.duration || 0)
+    const handleDurationChange = () => setDuration(audio.duration || 0)
+    const handleEnded = () => playNextSong()
 
     audio.addEventListener('play', handlePlay)
     audio.addEventListener('pause', handlePause)
-    audio.addEventListener('ended', handlePause)
+    audio.addEventListener('ended', handleEnded)
+    audio.addEventListener('timeupdate', handleTimeUpdate)
+    audio.addEventListener('loadedmetadata', handleLoadedMetadata)
+    audio.addEventListener('durationchange', handleDurationChange)
 
     const tryStart = () => {
       if (isUserMutedRef.current) return
@@ -175,7 +325,17 @@ export default function App() {
       cleanupGestureListeners()
       audio.removeEventListener('play', handlePlay)
       audio.removeEventListener('pause', handlePause)
-      audio.removeEventListener('ended', handlePause)
+      audio.removeEventListener('ended', handleEnded)
+      audio.removeEventListener('timeupdate', handleTimeUpdate)
+      audio.removeEventListener('loadedmetadata', handleLoadedMetadata)
+      audio.removeEventListener('durationchange', handleDurationChange)
+    }
+  }, [currentSongIndex])
+
+  useEffect(() => {
+    const video = document.querySelector('.hero-bg-video') as HTMLVideoElement | null
+    if (video) {
+      video.play().catch(() => {})
     }
   }, [])
 
@@ -193,7 +353,7 @@ export default function App() {
       isUserMutedRef.current = false
       audio.play().then(() => {
         setIsPlayingAudio(true)
-        showToast('Playing Apna Bana Le 🎵')
+        showToast(`Playing ${currentSong.title} 🎵`)
       }).catch(() => {
         showToast('Click anywhere to enable music playback')
       })
@@ -436,7 +596,11 @@ export default function App() {
 
   return (
     <>
-      <audio ref={audioRef} src="/assets/bollywood-love-song.mp3" loop preload="auto" />
+      <audio
+        ref={audioRef}
+        src={currentSong.audioSrc}
+        preload="auto"
+      />
 
       <div className="scroll-progress-bar" ref={progressBarRef}></div>
 
@@ -457,14 +621,25 @@ export default function App() {
 
       {/* Floating Action Buttons */}
       <div className="floating-actions">
-        {/* Real Music Player Pill */}
-        <div className="music-player-pill" onClick={toggleAudio} title={isPlayingAudio ? 'Click to Pause Music' : 'Click to Play Music'}>
-          <div className={`music-disc-icon ${isPlayingAudio ? 'spinning' : ''}`}>
+        {/* Real Interactive Music Player Pill */}
+        <div
+          className="music-player-pill"
+          onClick={() => setIsPlayerModalOpen(true)}
+          title="Click to Open Wedding Music Player & Playlist"
+        >
+          <div
+            className={`music-disc-icon ${isPlayingAudio ? 'spinning' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation()
+              toggleAudio()
+            }}
+            title={isPlayingAudio ? 'Click to Pause' : 'Click to Play'}
+          >
             {isPlayingAudio ? '🎵' : '🔇'}
           </div>
           <div className="music-info">
             <span className="music-title">
-              {isPlayingAudio ? 'Apna Bana Le' : 'Play Music'}
+              {currentSong.title}
               {isPlayingAudio && (
                 <span className="eq-bars">
                   <span className="eq-bar"></span>
@@ -473,8 +648,9 @@ export default function App() {
                 </span>
               )}
             </span>
-            <span className="music-sub">Arijit Singh • Bhediya</span>
+            <span className="music-sub">{currentSong.artist}</span>
           </div>
+          <span className="music-pill-badge">{currentSong.label}</span>
         </div>
 
         <button
@@ -491,12 +667,212 @@ export default function App() {
         </button>
       </div>
 
+      {/* Full-Featured Royal Music Player Modal */}
+      {isPlayerModalOpen && (
+        <div className="music-modal-backdrop" onClick={() => setIsPlayerModalOpen(false)}>
+          <div
+            className="music-modal-card"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Royal Wedding Music Player"
+          >
+            <button
+              className="music-modal-close"
+              onClick={() => setIsPlayerModalOpen(false)}
+              aria-label="Close Music Player"
+              title="Close Player"
+            >
+              ✕
+            </button>
+
+            <div className="music-modal-header">
+              <span className="music-modal-tagline">✦ Royal Wedding Playlist ✦</span>
+              <h2 className="music-modal-heading">Melodies of Love</h2>
+            </div>
+
+            <div className="music-modal-body">
+              {/* Album Artwork Poster with Favourite Badge */}
+              <div className="music-poster-section">
+                <div className="music-poster-wrapper">
+                  <div className="music-favourite-badge">
+                    <span className="badge-sparkle">✨</span>
+                    <span className="badge-text">{currentSong.label}</span>
+                    <span className="badge-sparkle">✨</span>
+                  </div>
+
+                  <img
+                    src={currentSong.poster}
+                    alt={currentSong.title}
+                    className={`music-poster-img ${isPlayingAudio ? 'playing-pulse' : ''}`}
+                  />
+                  <div className="music-poster-glow"></div>
+                </div>
+              </div>
+
+              {/* Song Details & Controls */}
+              <div className="music-details-section">
+                <div className="music-status-row">
+                  <span className={`music-status-pill ${isPlayingAudio ? 'is-playing' : ''}`}>
+                    <span className={`status-dot ${isPlayingAudio ? 'pulse' : ''}`}></span>
+                    {isPlayingAudio ? 'Now Playing' : 'Paused'}
+                  </span>
+                  <span className="music-track-indicator">
+                    Track {currentSongIndex + 1} of {PLAYLIST.length}
+                  </span>
+                </div>
+
+                <div className="music-meta">
+                  <h3 className="music-song-title">{currentSong.title}</h3>
+                  <p className="music-song-artist">{currentSong.artist}</p>
+                  <p className="music-song-desc">{currentSong.subtitle}</p>
+                </div>
+
+                {/* Real-time Progress Bar & Seeker */}
+                <div className="music-progress-wrap">
+                  <div className="music-time-row">
+                    <span className="music-time-curr">{formatTime(currentTime)}</span>
+                    <span className="music-time-dur">{formatTime(duration)}</span>
+                  </div>
+                  <div className="music-scrubber-track">
+                    <input
+                      type="range"
+                      min="0"
+                      max={duration || 100}
+                      value={currentTime}
+                      step="0.1"
+                      onChange={(e) => handleSeek(parseFloat(e.target.value))}
+                      className="music-seek-slider"
+                      aria-label="Seek time"
+                      style={{
+                        background: `linear-gradient(to right, #E5B26E ${duration ? (currentTime / duration) * 100 : 0}%, rgba(229,178,110,0.2) ${duration ? (currentTime / duration) * 100 : 0}%)`
+                      }}
+                    />
+                  </div>
+                </div>
+
+                {/* Transport Controls */}
+                <div className="music-main-controls">
+                  <button
+                    className="music-ctrl-btn ctrl-prev"
+                    onClick={playPrevSong}
+                    title="Previous Song"
+                    aria-label="Previous Song"
+                  >
+                    ⏮
+                  </button>
+
+                  <button
+                    className={`music-ctrl-btn ctrl-play-main ${isPlayingAudio ? 'is-playing' : ''}`}
+                    onClick={toggleAudio}
+                    title={isPlayingAudio ? 'Pause Music' : 'Play Music'}
+                    aria-label={isPlayingAudio ? 'Pause Music' : 'Play Music'}
+                  >
+                    {isPlayingAudio ? '⏸' : '▶'}
+                  </button>
+
+                  <button
+                    className="music-ctrl-btn ctrl-next"
+                    onClick={playNextSong}
+                    title="Next Song"
+                    aria-label="Next Song"
+                  >
+                    ⏭
+                  </button>
+                </div>
+
+                {/* Volume Slider */}
+                <div className="music-volume-row">
+                  <button
+                    className="music-vol-btn"
+                    onClick={toggleMute}
+                    title={isMuted ? 'Unmute' : 'Mute'}
+                    aria-label={isMuted ? 'Unmute' : 'Mute'}
+                  >
+                    {isMuted || volume === 0 ? '🔇' : volume < 0.5 ? '🔉' : '🔊'}
+                  </button>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value={isMuted ? 0 : volume}
+                    onChange={(e) => handleVolumeChange(parseFloat(e.target.value))}
+                    className="music-volume-slider"
+                    aria-label="Volume Slider"
+                    style={{
+                      background: `linear-gradient(to right, #E5B26E ${(isMuted ? 0 : volume) * 100}%, rgba(229,178,110,0.2) ${(isMuted ? 0 : volume) * 100}%)`
+                    }}
+                  />
+                  <span className="music-vol-percent">{Math.round((isMuted ? 0 : volume) * 100)}%</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Song Selection / Playlist Drawer */}
+            <div className="music-playlist-section">
+              <h4 className="playlist-heading">Wedding Playlist</h4>
+              <div className="playlist-grid">
+                {PLAYLIST.map((song, idx) => (
+                  <div
+                    key={song.id}
+                    className={`playlist-item ${idx === currentSongIndex ? 'active' : ''}`}
+                    onClick={() => playSong(idx)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') playSong(idx)
+                    }}
+                  >
+                    <div className="playlist-item-thumb">
+                      <img src={song.poster} alt={song.title} />
+                      {idx === currentSongIndex && isPlayingAudio && (
+                        <div className="playlist-item-playing-overlay">
+                          <span className="mini-eq"></span>
+                          <span className="mini-eq"></span>
+                          <span className="mini-eq"></span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="playlist-item-info">
+                      <div className="playlist-item-top">
+                        <span className="playlist-item-title">{song.title}</span>
+                        <span className="playlist-item-badge">{song.label}</span>
+                      </div>
+                      <span className="playlist-item-artist">{song.artist}</span>
+                    </div>
+                    <div className="playlist-item-action">
+                      {idx === currentSongIndex && isPlayingAudio ? '▶' : '♫'}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* =========================================================
           SECTION 1: HERO SCROLL-DRIVEN ARCH & INVITATION (Clean & Spacious)
           ========================================================= */}
       <div className="scroll-track" id="invitation">
         <div className="pinned-stage">
           <div className="stage-frame" id="stageFrame" ref={stageFrameRef}>
+
+            {/* Atmospheric Blurred Video Background */}
+            <div className="layer layer-video-bg" id="layerVideoBg">
+              <video
+                className="hero-bg-video"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+              >
+                <source src="/assets/hero-bg-video.mp4" type="video/mp4" />
+              </video>
+              <div className="hero-video-tint-overlay"></div>
+            </div>
 
             <div className="layer layer-bokeh" id="layerBokeh">
               <img src="/assets/lantern-bokeh.png" alt="" className="lantern-bokeh" />
@@ -522,7 +898,7 @@ export default function App() {
                   <span className="ganesha-shloka">|| Shree Ganeshay Namah ||</span>
                 </div>
 
-                <div className="typo-block parents-bride" id="parentsBride">
+                <div className="typo-block parents-bride text-lg" id="parentsBride">
                   <span>Mr Manish Verma</span>
                   <span>&amp; Mrs Pooja Verma</span>
                 </div>

@@ -97,6 +97,7 @@ body {
 }
 
 .music-player-pill {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -116,6 +117,27 @@ body {
   box-shadow: 0 10px 30px rgba(229, 178, 110, 0.5);
 }
 
+.music-pill-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(45, 5, 22, 0.85);
+  border: 1px solid rgba(229, 178, 110, 0.4);
+  border-radius: 12px;
+  padding: 2px 8px;
+  white-space: nowrap;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .music-pill-badge {
+    display: inline-block;
+  }
+}
+
 .music-disc-icon {
   width: 34px;
   height: 34px;
@@ -127,6 +149,12 @@ body {
   justify-content: center;
   font-size: 16px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.music-disc-icon:hover {
+  transform: scale(1.1);
 }
 
 .music-disc-icon.spinning {
@@ -182,6 +210,565 @@ body {
   100% { height: 100%; }
 }
 
+/* =========================================================
+   ROYAL WEDDING MUSIC PLAYER MODAL
+   ========================================================= */
+.music-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 2, 9, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  animation: fadeInModal 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.music-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow-y: auto;
+  background: linear-gradient(150deg, rgba(68, 8, 35, 0.97) 0%, rgba(32, 4, 16, 0.98) 100%);
+  border: 1.5px solid rgba(229, 178, 110, 0.45);
+  border-radius: 28px;
+  padding: clamp(18px, 4vw, 28px);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 50px rgba(229, 178, 110, 0.2);
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: scaleUpModal 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scaleUpModal {
+  from { transform: scale(0.92) translateY(18px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.music-modal-card::-webkit-scrollbar {
+  width: 5px;
+}
+.music-modal-card::-webkit-scrollbar-thumb {
+  background: rgba(229, 178, 110, 0.3);
+  border-radius: 8px;
+}
+
+.music-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(229, 178, 110, 0.3);
+  color: var(--gold);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+.music-modal-close:hover {
+  background: rgba(229, 178, 110, 0.25);
+  transform: rotate(90deg);
+  color: #FFF;
+}
+
+.music-modal-header {
+  text-align: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(229, 178, 110, 0.16);
+}
+
+.music-modal-tagline {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.9;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.music-modal-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.5rem, 3.2vw, 1.95rem);
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+.music-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.music-poster-section {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.music-poster-wrapper {
+  position: relative;
+  width: min(200px, 52vw);
+  height: min(200px, 52vw);
+  border-radius: 20px;
+}
+
+.music-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 2px solid rgba(229, 178, 110, 0.5);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(229, 178, 110, 0.25);
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.music-poster-img.playing-pulse {
+  animation: gentlePulse 3s ease-in-out infinite alternate;
+  border-color: var(--gold);
+}
+
+@keyframes gentlePulse {
+  0% { transform: scale(1); box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(229, 178, 110, 0.25); }
+  100% { transform: scale(1.03); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8), 0 0 35px rgba(229, 178, 110, 0.4); }
+}
+
+.music-favourite-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: linear-gradient(135deg, #5e0d31 0%, #3d051e 100%);
+  border: 1.5px solid var(--gold);
+  border-radius: 20px;
+  padding: 4px 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 0 12px rgba(229, 178, 110, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.badge-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.badge-sparkle {
+  font-size: 0.7rem;
+}
+
+.music-details-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.music-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--cream-light);
+  opacity: 0.85;
+}
+
+.music-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(229, 178, 110, 0.2);
+  color: var(--cream);
+}
+.music-status-pill.is-playing {
+  border-color: rgba(229, 178, 110, 0.5);
+  color: var(--gold);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #888;
+}
+.status-dot.pulse {
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+  animation: dotBlink 1.5s infinite;
+}
+
+@keyframes dotBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.music-meta {
+  text-align: center;
+}
+
+.music-song-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-weight: 600;
+  color: var(--gold-light);
+  margin: 0 0 3px;
+  letter-spacing: 0.03em;
+}
+
+.music-song-artist {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--cream);
+  margin: 0 0 5px;
+}
+
+.music-song-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--cream-light);
+  opacity: 0.85;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.music-progress-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.music-time-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  color: var(--cream-light);
+  opacity: 0.8;
+}
+
+.music-seek-slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.1s linear;
+}
+
+.music-seek-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid #FFF;
+  box-shadow: 0 0 8px rgba(229, 178, 110, 0.8);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.music-seek-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+.music-seek-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid #FFF;
+  cursor: pointer;
+}
+
+.music-main-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3.5vw, 24px);
+  margin: 2px 0;
+}
+
+.music-ctrl-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(229, 178, 110, 0.35);
+  color: var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ctrl-prev, .ctrl-next {
+  width: 42px;
+  height: 42px;
+  font-size: 15px;
+}
+.ctrl-prev:hover, .ctrl-next:hover {
+  background: rgba(229, 178, 110, 0.2);
+  transform: scale(1.12);
+  border-color: var(--gold);
+  color: #FFF;
+}
+
+.ctrl-play-main {
+  width: 58px;
+  height: 58px;
+  font-size: 22px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--maroon);
+  border: 2px solid #FFF;
+  box-shadow: 0 6px 20px rgba(229, 178, 110, 0.4);
+}
+.ctrl-play-main:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(229, 178, 110, 0.65);
+}
+
+.music-volume-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 2px 8px;
+}
+
+.music-vol-btn {
+  background: transparent;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  color: var(--gold);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+.music-vol-btn:hover {
+  transform: scale(1.15);
+}
+
+.music-volume-slider {
+  width: clamp(90px, 28vw, 150px);
+  height: 5px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+}
+
+.music-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 1.5px solid #FFF;
+  cursor: pointer;
+}
+
+.music-vol-percent {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  color: var(--cream-light);
+  min-width: 30px;
+}
+
+.music-playlist-section {
+  border-top: 1px solid rgba(229, 178, 110, 0.18);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.playlist-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.playlist-heading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(229, 178, 110, 0.15);
+}
+
+.playlist-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(229, 178, 110, 0.12);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.playlist-item:hover {
+  background: rgba(229, 178, 110, 0.1);
+  border-color: rgba(229, 178, 110, 0.35);
+  transform: translateX(3px);
+}
+
+.playlist-item.active {
+  background: linear-gradient(135deg, rgba(229, 178, 110, 0.18) 0%, rgba(74, 10, 38, 0.5) 100%);
+  border-color: var(--gold);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 0 12px rgba(229, 178, 110, 0.1);
+}
+
+.playlist-item-thumb {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(229, 178, 110, 0.3);
+}
+
+.playlist-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playlist-item-playing-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(74, 10, 38, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.mini-eq {
+  width: 2.5px;
+  height: 12px;
+  background: var(--gold);
+  animation: miniEqPulse 0.7s infinite alternate ease-in-out;
+}
+.mini-eq:nth-child(2) { animation-delay: 0.2s; height: 16px; }
+.mini-eq:nth-child(3) { animation-delay: 0.4s; height: 9px; }
+
+@keyframes miniEqPulse {
+  0% { transform: scaleY(0.3); }
+  100% { transform: scaleY(1); }
+}
+
+.playlist-item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.playlist-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.playlist-item-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.playlist-item.active .playlist-item-title {
+  color: var(--gold-light);
+}
+
+.playlist-item-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(74, 10, 38, 0.85);
+  border: 1px solid rgba(229, 178, 110, 0.3);
+  border-radius: 10px;
+  padding: 2px 7px;
+  flex-shrink: 0;
+}
+
+.playlist-item-artist {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  color: var(--cream-light);
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlist-item-action {
+  font-size: 12px;
+  color: var(--gold);
+  padding: 0 4px;
+}
+
 .float-btn {
   width: 48px;
   height: 48px;
@@ -232,6 +819,42 @@ body {
   height: 100%;
   background-color: var(--cream);
   overflow: hidden;
+}
+
+/* Hero Background Video Layer with Atmospheric Blur */
+.layer-video-bg {
+  z-index: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  /* Cinematic blur as requested ("keep the blur np") */
+  filter: blur(14px) brightness(0.70) saturate(1.22);
+  transform: scale(1.12); /* Prevents blurred border leakage */
+  will-change: transform, filter;
+  opacity: 0.88;
+  display: block;
+}
+
+.hero-video-tint-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(253, 251, 247, 0.12) 0%,
+    rgba(74, 10, 38, 0.42) 70%,
+    rgba(38, 5, 20, 0.72) 100%
+  );
+  pointer-events: none;
 }
 
 .layer {

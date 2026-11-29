@@ -217,18 +217,99 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   renderPetals();
 
+  const playlist = [
+    {
+      id: 'song-1',
+      title: 'Apna Bana Le',
+      artist: 'Arijit Singh & Sachin-Jigar',
+      subtitle: 'Soulful declaration of eternal love & sacred union',
+      label: 'Our Special Song',
+      poster: 'assets/romantic-1.png',
+      audioSrc: 'assets/bollywood-love-song.mp3'
+    },
+    {
+      id: 'song-2',
+      title: 'Raataan Lambiyan',
+      artist: 'Jubin Nautiyal & Asees Kaur',
+      subtitle: 'Nights of timeless romance and tender longing',
+      label: "Groom's Favourite",
+      poster: 'assets/romantic-2.png',
+      audioSrc: 'assets/raataan-lambiyan.mp3'
+    },
+    {
+      id: 'song-3',
+      title: 'Mangal Shehnai & Sitar',
+      artist: 'Royal Wedding Ensemble',
+      subtitle: 'Auspicious classical melodies welcoming the divine moments',
+      label: "Bride's Favourite",
+      poster: 'assets/romantic-3.png',
+      audioSrc: 'assets/wedding-shehnai.mp3'
+    },
+    {
+      id: 'song-4',
+      title: 'Kesariya Prem Dhun',
+      artist: 'Arijit Singh & Pritam',
+      subtitle: 'Warm golden symphony celebrating two souls becoming one',
+      label: "Both's Favourite",
+      poster: 'assets/romantic-4.png',
+      audioSrc: 'assets/kesariya-love-tune.mp3'
+    }
+  ];
+
+  let currentSongIndex = 0;
+  let isPlaying = false;
+  let userMuted = false;
+  let currentVolume = 0.85;
+  let isMuted = false;
+
   const weddingAudio = document.getElementById('weddingAudio');
   const musicPlayerPill = document.getElementById('musicPlayerPill');
   const musicDiscIcon = document.getElementById('musicDiscIcon');
   const musicTitle = document.getElementById('musicTitle');
   const musicSub = document.getElementById('musicSub');
-  let isPlaying = false;
-  let userMuted = false;
+  const musicPillBadge = document.getElementById('musicPillBadge');
+  const musicEqBars = document.getElementById('musicEqBars');
 
-  function setMusicPlayingState(playing) {
-    isPlaying = playing;
+  const musicModalBackdrop = document.getElementById('musicModalBackdrop');
+  const musicModalCard = document.getElementById('musicModalCard');
+  const musicModalClose = document.getElementById('musicModalClose');
+  const modalFavText = document.getElementById('modalFavText');
+  const modalPosterImg = document.getElementById('modalPosterImg');
+  const modalStatusPill = document.getElementById('modalStatusPill');
+  const modalStatusDot = document.getElementById('modalStatusDot');
+  const modalStatusText = document.getElementById('modalStatusText');
+  const modalTrackIndicator = document.getElementById('modalTrackIndicator');
+  const modalSongTitle = document.getElementById('modalSongTitle');
+  const modalSongArtist = document.getElementById('modalSongArtist');
+  const modalSongDesc = document.getElementById('modalSongDesc');
+  const modalTimeCurr = document.getElementById('modalTimeCurr');
+  const modalTimeDur = document.getElementById('modalTimeDur');
+  const modalSeekSlider = document.getElementById('modalSeekSlider');
+  const modalBtnPrev = document.getElementById('modalBtnPrev');
+  const modalBtnPlay = document.getElementById('modalBtnPlay');
+  const modalBtnNext = document.getElementById('modalBtnNext');
+  const modalBtnMute = document.getElementById('modalBtnMute');
+  const modalVolumeSlider = document.getElementById('modalVolumeSlider');
+  const modalVolPercent = document.getElementById('modalVolPercent');
+  const modalPlaylistGrid = document.getElementById('modalPlaylistGrid');
+
+  function formatTime(secs) {
+    if (isNaN(secs) || secs < 0) return '0:00';
+    const m = Math.floor(secs / 60);
+    const s = Math.floor(secs % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function updatePlayerUI() {
+    const cur = playlist[currentSongIndex];
+    if (musicTitle) {
+      musicTitle.innerHTML = cur.title + ' <span class="eq-bars" id="musicEqBars" style="display: ' + (isPlaying ? 'flex' : 'none') + ';"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>';
+    }
+    if (musicSub) musicSub.textContent = cur.artist;
+    if (musicPillBadge) musicPillBadge.textContent = cur.label;
+
     if (musicDiscIcon) {
-      if (playing) {
+      if (isPlaying) {
         musicDiscIcon.classList.add('spinning');
         musicDiscIcon.textContent = '🎵';
       } else {
@@ -236,33 +317,235 @@ window.addEventListener('DOMContentLoaded', () => {
         musicDiscIcon.textContent = '🔇';
       }
     }
-    if (musicTitle) {
-      musicTitle.textContent = playing ? 'Apna Bana Le 🎵' : 'Play Music';
+
+    if (modalFavText) modalFavText.textContent = cur.label;
+    if (modalPosterImg) {
+      modalPosterImg.src = cur.poster;
+      if (isPlaying) {
+        modalPosterImg.classList.add('playing-pulse');
+      } else {
+        modalPosterImg.classList.remove('playing-pulse');
+      }
     }
-    if (musicSub) {
-      musicSub.textContent = 'Arijit Singh • Bhediya';
+
+    if (modalStatusPill && modalStatusDot && modalStatusText) {
+      if (isPlaying) {
+        modalStatusPill.classList.add('is-playing');
+        modalStatusDot.classList.add('pulse');
+        modalStatusText.textContent = 'Now Playing';
+      } else {
+        modalStatusPill.classList.remove('is-playing');
+        modalStatusDot.classList.remove('pulse');
+        modalStatusText.textContent = 'Paused';
+      }
+    }
+
+    if (modalTrackIndicator) {
+      modalTrackIndicator.textContent = 'Track ' + (currentSongIndex + 1) + ' of ' + playlist.length;
+    }
+
+    if (modalSongTitle) modalSongTitle.textContent = cur.title;
+    if (modalSongArtist) modalSongArtist.textContent = cur.artist;
+    if (modalSongDesc) modalSongDesc.textContent = cur.subtitle;
+
+    if (modalBtnPlay) {
+      modalBtnPlay.textContent = isPlaying ? '⏸' : '▶';
+    }
+
+    renderPlaylistItems();
+  }
+
+  function renderPlaylistItems() {
+    if (!modalPlaylistGrid) return;
+    modalPlaylistGrid.innerHTML = '';
+    playlist.forEach((song, idx) => {
+      const item = document.createElement('div');
+      item.className = 'playlist-item' + (idx === currentSongIndex ? ' active' : '');
+      item.innerHTML = '<div class="playlist-item-thumb"><img src="' + song.poster + '" alt="' + song.title + '" />' + (idx === currentSongIndex && isPlaying ? '<div class="playlist-item-playing-overlay"><span class="mini-eq"></span><span class="mini-eq"></span><span class="mini-eq"></span></div>' : '') + '</div><div class="playlist-item-info"><div class="playlist-item-top"><span class="playlist-item-title">' + song.title + '</span><span class="playlist-item-badge">' + song.label + '</span></div><span class="playlist-item-artist">' + song.artist + '</span></div><div class="playlist-item-action">' + (idx === currentSongIndex && isPlaying ? '▶' : '♫') + '</div>';
+      item.addEventListener('click', () => {
+        playSong(idx);
+      });
+      modalPlaylistGrid.appendChild(item);
+    });
+  }
+
+  function playSong(idx) {
+    if (!weddingAudio) return;
+    currentSongIndex = idx;
+    weddingAudio.src = playlist[idx].audioSrc;
+    weddingAudio.currentTime = 0;
+    userMuted = false;
+    weddingAudio.play().then(() => {
+      isPlaying = true;
+      updatePlayerUI();
+      showToast('Playing ' + playlist[idx].title + ' 🎵');
+    }).catch(() => {});
+  }
+
+  function playNextSong() {
+    const next = (currentSongIndex + 1) % playlist.length;
+    playSong(next);
+  }
+
+  function playPrevSong() {
+    if (weddingAudio && weddingAudio.currentTime > 3) {
+      weddingAudio.currentTime = 0;
+      return;
+    }
+    const prev = (currentSongIndex - 1 + playlist.length) % playlist.length;
+    playSong(prev);
+  }
+
+  function togglePlay() {
+    if (!weddingAudio) return;
+    if (!weddingAudio.paused) {
+      weddingAudio.pause();
+      userMuted = true;
+      isPlaying = false;
+      updatePlayerUI();
+      showToast('Music Paused ⏸');
+    } else {
+      userMuted = false;
+      weddingAudio.play().then(() => {
+        isPlaying = true;
+        updatePlayerUI();
+        showToast('Playing ' + playlist[currentSongIndex].title + ' 🎵');
+      }).catch(() => {
+        showToast('Click anywhere to enable music playback');
+      });
     }
   }
 
   if (weddingAudio) {
-    weddingAudio.addEventListener('play', () => setMusicPlayingState(true));
-    weddingAudio.addEventListener('pause', () => setMusicPlayingState(false));
-    weddingAudio.addEventListener('ended', () => setMusicPlayingState(false));
+    weddingAudio.volume = currentVolume;
+    weddingAudio.addEventListener('play', () => {
+      isPlaying = true;
+      updatePlayerUI();
+    });
+    weddingAudio.addEventListener('pause', () => {
+      isPlaying = false;
+      updatePlayerUI();
+    });
+    weddingAudio.addEventListener('ended', () => {
+      playNextSong();
+    });
+    weddingAudio.addEventListener('timeupdate', () => {
+      const cur = weddingAudio.currentTime;
+      const dur = weddingAudio.duration || 0;
+      if (modalTimeCurr) modalTimeCurr.textContent = formatTime(cur);
+      if (modalTimeDur && dur) modalTimeDur.textContent = formatTime(dur);
+      if (modalSeekSlider) {
+        modalSeekSlider.max = dur ? dur : 100;
+        modalSeekSlider.value = cur;
+        const pct = dur ? (cur / dur) * 100 : 0;
+        modalSeekSlider.style.background = 'linear-gradient(to right, #E5B26E ' + pct + '%, rgba(229,178,110,0.2) ' + pct + '%)';
+      }
+    });
+    weddingAudio.addEventListener('loadedmetadata', () => {
+      const dur = weddingAudio.duration || 0;
+      if (modalTimeDur) modalTimeDur.textContent = formatTime(dur);
+      if (modalSeekSlider) modalSeekSlider.max = dur;
+    });
+  }
+
+  if (modalSeekSlider && weddingAudio) {
+    modalSeekSlider.addEventListener('input', (e) => {
+      const targetTime = parseFloat(e.target.value);
+      weddingAudio.currentTime = targetTime;
+      if (modalTimeCurr) modalTimeCurr.textContent = formatTime(targetTime);
+    });
+  }
+
+  if (modalBtnPlay) {
+    modalBtnPlay.addEventListener('click', togglePlay);
+  }
+  if (modalBtnNext) {
+    modalBtnNext.addEventListener('click', playNextSong);
+  }
+  if (modalBtnPrev) {
+    modalBtnPrev.addEventListener('click', playPrevSong);
+  }
+
+  if (modalBtnMute && weddingAudio && modalVolumeSlider && modalVolPercent) {
+    modalBtnMute.addEventListener('click', () => {
+      if (isMuted) {
+        isMuted = false;
+        weddingAudio.volume = currentVolume;
+        modalVolumeSlider.value = currentVolume;
+        modalVolPercent.textContent = Math.round(currentVolume * 100) + '%';
+        modalBtnMute.textContent = currentVolume < 0.5 ? '🔉' : '🔊';
+        modalVolumeSlider.style.background = 'linear-gradient(to right, #E5B26E ' + (currentVolume * 100) + '%, rgba(229,178,110,0.2) ' + (currentVolume * 100) + '%)';
+      } else {
+        isMuted = true;
+        weddingAudio.volume = 0;
+        modalVolumeSlider.value = 0;
+        modalVolPercent.textContent = '0%';
+        modalBtnMute.textContent = '🔇';
+        modalVolumeSlider.style.background = 'linear-gradient(to right, #E5B26E 0%, rgba(229,178,110,0.2) 0%)';
+      }
+    });
+
+    modalVolumeSlider.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      currentVolume = val;
+      weddingAudio.volume = val;
+      isMuted = val === 0;
+      modalVolPercent.textContent = Math.round(val * 100) + '%';
+      modalBtnMute.textContent = isMuted ? '🔇' : (val < 0.5 ? '🔉' : '🔊');
+      modalVolumeSlider.style.background = 'linear-gradient(to right, #E5B26E ' + (val * 100) + '%, rgba(229,178,110,0.2) ' + (val * 100) + '%)';
+    });
+  }
+
+  if (musicPlayerPill) {
+    musicPlayerPill.addEventListener('click', () => {
+      if (musicModalBackdrop) {
+        musicModalBackdrop.style.display = 'flex';
+        updatePlayerUI();
+      }
+    });
+  }
+
+  if (musicDiscIcon) {
+    musicDiscIcon.addEventListener('click', (e) => {
+      e.stopPropagation();
+      togglePlay();
+    });
+  }
+
+  if (musicModalClose && musicModalBackdrop) {
+    musicModalClose.addEventListener('click', () => {
+      musicModalBackdrop.style.display = 'none';
+    });
+    musicModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === musicModalBackdrop) {
+        musicModalBackdrop.style.display = 'none';
+      }
+    });
   }
 
   function startAudio() {
     if (weddingAudio && !isPlaying && !userMuted) {
       weddingAudio.play().then(() => {
-        setMusicPlayingState(true);
+        isPlaying = true;
+        updatePlayerUI();
       }).catch(() => {});
     }
   }
 
   startAudio();
+  updatePlayerUI();
+
+  const heroBgVideo = document.querySelector('.hero-bg-video');
+  if (heroBgVideo) {
+    heroBgVideo.play().catch(() => {});
+  }
 
   const handleFirstGesture = () => {
     if (!userMuted) {
       startAudio();
+    }
+    if (heroBgVideo) {
+      heroBgVideo.play().catch(() => {});
     }
     cleanupGestureListeners();
   };
@@ -280,26 +563,6 @@ window.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('touchstart', handleFirstGesture);
   window.addEventListener('keydown', handleFirstGesture);
   window.addEventListener('wheel', handleFirstGesture);
-
-  if (musicPlayerPill && weddingAudio) {
-    musicPlayerPill.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (!weddingAudio.paused) {
-        userMuted = true;
-        weddingAudio.pause();
-        setMusicPlayingState(false);
-        showToast('Music Paused ⏸');
-      } else {
-        userMuted = false;
-        weddingAudio.play().then(() => {
-          setMusicPlayingState(true);
-          showToast('Playing Apna Bana Le 🎵');
-        }).catch(() => {
-          showToast('Click anywhere on the screen to enable audio');
-        });
-      }
-    });
-  }
 
   const galleryBgSlides = document.querySelectorAll('.sticky-gallery-bg-slide');
   const galleryFgSlides = document.querySelectorAll('.sticky-gallery-fg-slide');

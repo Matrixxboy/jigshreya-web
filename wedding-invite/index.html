@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <audio id="weddingAudio" src="assets/bollywood-love-song.mp3" loop preload="auto"></audio>
+  <audio id="weddingAudio" src="assets/bollywood-love-song.mp3" preload="auto"></audio>
 
   <div class="scroll-progress-bar" id="progressBar"></div>
 
@@ -28,12 +28,20 @@
   </nav>
 
   <div class="floating-actions">
-    <div class="music-player-pill" id="musicPlayerPill" title="Click to Play/Pause Music">
+    <div class="music-player-pill" id="musicPlayerPill" title="Click to Open Wedding Music Player & Playlist">
       <div class="music-disc-icon" id="musicDiscIcon">🎵</div>
       <div class="music-info">
-        <span class="music-title" id="musicTitle">Play Music</span>
+        <span class="music-title" id="musicTitle">
+          Apna Bana Le
+          <span class="eq-bars" id="musicEqBars" style="display: none;">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+        </span>
         <span class="music-sub" id="musicSub">Arijit Singh • Bhediya</span>
       </div>
+      <span class="music-pill-badge" id="musicPillBadge">Our Special Song</span>
     </div>
 
     <button class="float-btn" id="flowerShowerBtn" title="Shower Marigold Flowers (Phoolon ki Barish)" aria-label="Shower Marigold Flowers">
@@ -41,9 +49,85 @@
     </button>
   </div>
 
+  <div class="music-modal-backdrop" id="musicModalBackdrop" style="display: none;">
+    <div class="music-modal-card" id="musicModalCard" role="dialog" aria-modal="true" aria-label="Royal Wedding Music Player">
+      <button class="music-modal-close" id="musicModalClose" aria-label="Close Music Player" title="Close Player">✕</button>
+
+      <div class="music-modal-header">
+        <span class="music-modal-tagline">✦ Royal Wedding Playlist ✦</span>
+        <h2 class="music-modal-heading">Melodies of Love</h2>
+      </div>
+
+      <div class="music-modal-body">
+        <div class="music-poster-section">
+          <div class="music-poster-wrapper">
+            <div class="music-favourite-badge" id="modalFavBadge">
+              <span class="badge-sparkle">✨</span>
+              <span class="badge-text" id="modalFavText">Our Special Song</span>
+              <span class="badge-sparkle">✨</span>
+            </div>
+            <img src="assets/romantic-1.png" alt="Song Artwork" class="music-poster-img" id="modalPosterImg" />
+            <div class="music-poster-glow"></div>
+          </div>
+        </div>
+
+        <div class="music-details-section">
+          <div class="music-status-row">
+            <span class="music-status-pill" id="modalStatusPill">
+              <span class="status-dot" id="modalStatusDot"></span>
+              <span id="modalStatusText">Paused</span>
+            </span>
+            <span class="music-track-indicator" id="modalTrackIndicator">Track 1 of 4</span>
+          </div>
+
+          <div class="music-meta">
+            <h3 class="music-song-title" id="modalSongTitle">Apna Bana Le</h3>
+            <p class="music-song-artist" id="modalSongArtist">Arijit Singh &amp; Sachin-Jigar</p>
+            <p class="music-song-desc" id="modalSongDesc">Soulful declaration of eternal love &amp; sacred union</p>
+          </div>
+
+          <div class="music-progress-wrap">
+            <div class="music-time-row">
+              <span class="music-time-curr" id="modalTimeCurr">0:00</span>
+              <span class="music-time-dur" id="modalTimeDur">3:24</span>
+            </div>
+            <div class="music-scrubber-track">
+              <input type="range" min="0" max="100" value="0" step="0.1" class="music-seek-slider" id="modalSeekSlider" aria-label="Seek Time" />
+            </div>
+          </div>
+
+          <div class="music-main-controls">
+            <button class="music-ctrl-btn ctrl-prev" id="modalBtnPrev" title="Previous Song" aria-label="Previous Song">⏮</button>
+            <button class="music-ctrl-btn ctrl-play-main" id="modalBtnPlay" title="Play/Pause Music" aria-label="Play/Pause Music">▶</button>
+            <button class="music-ctrl-btn ctrl-next" id="modalBtnNext" title="Next Song" aria-label="Next Song">⏭</button>
+          </div>
+
+          <div class="music-volume-row">
+            <button class="music-vol-btn" id="modalBtnMute" title="Toggle Mute" aria-label="Toggle Mute">🔊</button>
+            <input type="range" min="0" max="1" step="0.01" value="0.85" class="music-volume-slider" id="modalVolumeSlider" aria-label="Volume Slider" />
+            <span class="music-vol-percent" id="modalVolPercent">85%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="music-playlist-section">
+        <h4 class="playlist-heading">Wedding Playlist</h4>
+        <div class="playlist-grid" id="modalPlaylistGrid"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="scroll-track" id="invitation">
     <div class="pinned-stage">
       <div class="stage-frame" id="stageFrame">
+
+        <!-- Atmospheric Blurred Video Background -->
+        <div class="layer layer-video-bg" id="layerVideoBg">
+          <video class="hero-bg-video" autoplay loop muted playsinline preload="auto">
+            <source src="assets/hero-bg-video.mp4" type="video/mp4">
+          </video>
+          <div class="hero-video-tint-overlay"></div>
+        </div>
 
         <div class="layer layer-bokeh" id="layerBokeh">
           <img src="assets/lantern-bokeh.png" alt="" class="lantern-bokeh" />
