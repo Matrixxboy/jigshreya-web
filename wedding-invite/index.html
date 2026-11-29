@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Wedding Invitation | Shreya & Jignesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <audio id="weddingAudio" src="assets/bollywood-love-song.mp3" loop preload="auto"></audio>
+
+  <div class="scroll-progress-bar" id="progressBar"></div>
+
+  <div id="toast" class="toast-msg" style="display:none;"></div>
+
+  <nav class="top-nav">
+    <a href="#invitation" class="nav-link">Invitation</a>
+    <a href="#moments" class="nav-link">Moments</a>
+    <a href="#countdown" class="nav-link">Countdown</a>
+    <a href="#events" class="nav-link">Events</a>
+    <a href="#story" class="nav-link">Our Story</a>
+    <a href="#venue" class="nav-link">Venue</a>
+    <a href="#blessings" class="nav-link">Blessings</a>
+    
+  </nav>
+
+  <div class="floating-actions">
+    <div class="music-player-pill" id="musicPlayerPill" title="Click to Play/Pause Music">
+      <div class="music-disc-icon" id="musicDiscIcon">🎵</div>
+      <div class="music-info">
+        <span class="music-title" id="musicTitle">Play Music</span>
+        <span class="music-sub" id="musicSub">Arijit Singh • Bhediya</span>
+      </div>
+    </div>
+
+    <button class="float-btn" id="flowerShowerBtn" title="Shower Marigold Flowers (Phoolon ki Barish)" aria-label="Shower Marigold Flowers">
+      🌸
+    </button>
+  </div>
+
+  <div class="scroll-track" id="invitation">
+    <div class="pinned-stage">
+      <div class="stage-frame" id="stageFrame">
+
+        <div class="layer layer-bokeh" id="layerBokeh">
+          <img src="assets/lantern-bokeh.png" alt="" class="lantern-bokeh" />
+        </div>
+
+        <div class="layer layer-arch" id="layerArch">
+          <div class="arch-wrapper">
+            <img src="assets/mughal-arch.svg" alt="" class="arch-svg" />
+          </div>
+        </div>
+
+        <div class="layer layer-mandala" id="layerMandala">
+          <div class="mandala-wrapper" id="mandalaWrapper">
+            <img src="assets/mandala-watermark.svg" alt="" class="mandala-svg" />
+          </div>
+        </div>
+
+        <div class="layer layer-typography" id="layerTypography">
+          <div class="typography-container">
+            <div class="typo-block ganesha-invocation" id="ganeshaInvocation">
+              <img src="assets/ganesha.svg" alt="Lord Ganesha" class="ganesha-icon" />
+              <span class="ganesha-shloka">|| Shree Ganeshay Namah ||</span>
+            </div>
+
+            <div class="typo-block parents-bride" id="parentsBride">
+              <span>Mr Manish Verma</span>
+              <span>&amp; Mrs Pooja Verma</span>
+            </div>
+
+            <div class="typo-block invite-line" id="inviteLine">
+              <span>cordially invite you to the wedding of their</span>
+              <span class="daughter-word">daughter</span>
+            </div>
+
+            <div class="typo-block couple-hero" id="coupleHero">
+              <h1 class="couple-name bride-name" id="brideName">Shreya</h1>
+              <div class="connector-amp" id="connectorAmp">&amp;</div>
+              <h1 class="couple-name groom-name" id="groomName">Jignesh</h1>
+            </div>
+
+            <div class="typo-block parents-groom" id="parentsGroom">
+              <span class="son-of-word">son of</span>
+              <span>Mr Rajnish Dikshit</span>
+              <span>&amp; Mrs Mayuri Dikshit</span>
+            </div>
+
+            <div class="filigree-divider-wrap" id="filigreeDivider">
+              <img src="assets/filigree-divider.svg" alt="" />
+            </div>
+
+            <div class="typo-block event-lead" id="eventLead">
+              <span>which will be conducted on</span>
+            </div>
+
+            <div class="typo-block date-time" id="dateTime">
+              <strong class="date-text">Tuesday, January 2</strong>
+              <span class="time-text">7:30 pm onwards</span>
+            </div>
+
+            <div class="typo-block venue" id="venue">
+              <span class="at-word">at</span>
+              <span>The Grand Heritage Palace</span>
+              <span>123 anywhere st, any city, st 12345</span>
+            </div>
+
+            <div class="hero-action-buttons" id="heroActionButtons">
+              <a class="btn-primary hero-cta-btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Shreya+%26+Jignesh&dates=20270102T140000Z/20270102T170000Z&details=Wedding+ceremony+of+Shreya+and+Jignesh&location=The+Grand+Heritage+Palace+123+Anywhere+St" target="_blank" rel="noopener noreferrer">Add to Calendar</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="layer layer-lanterns" id="layerLanterns">
+          <div class="lantern-pendant lantern-left" id="lanternLeft">
+            <div class="lantern-glow"></div>
+            <img src="assets/lantern-left.png" alt="" />
+          </div>
+          <div class="lantern-pendant lantern-right" id="lanternRight">
+            <div class="lantern-glow"></div>
+            <img src="assets/lantern-right.png" alt="" />
+          </div>
+        </div>
+
+        <div class="layer layer-canvas">
+          <canvas id="petalCanvas"></canvas>
+        </div>
+
+        <div class="layer layer-cue" id="scrollCue">
+          <div class="cue-content">
+            <span class="cue-text">Scroll to Open</span>
+            <div class="cue-arrow"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-gallery-track" id="moments">
+    <div class="sticky-gallery-viewport">
+      <!-- Full-Screen Blurred Background (Active Photo stretched to 100vw x 100vh) -->
+      <div class="sticky-gallery-bg-layer">
+        <div class="sticky-gallery-bg-slide active" data-index="0">
+          <img src="assets/romantic-1.png" alt="" class="sticky-gallery-bg-img" loading="eager" />
+        </div>
+        <div class="sticky-gallery-bg-slide" data-index="1">
+          <img src="assets/romantic-2.png" alt="" class="sticky-gallery-bg-img" loading="eager" />
+        </div>
+        <div class="sticky-gallery-bg-slide" data-index="2">
+          <img src="assets/romantic-3.png" alt="" class="sticky-gallery-bg-img" loading="eager" />
+        </div>
+        <div class="sticky-gallery-bg-slide" data-index="3">
+          <img src="assets/romantic-4.png" alt="" class="sticky-gallery-bg-img" loading="eager" />
+        </div>
+        <div class="sticky-gallery-bg-slide" data-index="4">
+          <img src="assets/romantic-5.png" alt="" class="sticky-gallery-bg-img" loading="eager" />
+        </div>
+        <div class="sticky-gallery-bg-vignette"></div>
+      </div>
+
+      <!-- Minimal Floating Gallery Header -->
+      <div class="sticky-gallery-header">
+        <span class="sticky-gallery-tag">Moments of Forever</span>
+        <div class="sticky-gallery-indicators">
+          <button class="sticky-gallery-pip active" data-index="0" aria-label="Photo 1"></button>
+          <button class="sticky-gallery-pip" data-index="1" aria-label="Photo 2"></button>
+          <button class="sticky-gallery-pip" data-index="2" aria-label="Photo 3"></button>
+          <button class="sticky-gallery-pip" data-index="3" aria-label="Photo 4"></button>
+          <button class="sticky-gallery-pip" data-index="4" aria-label="Photo 5"></button>
+        </div>
+      </div>
+
+      <button class="gallery-nav-arrow gallery-arrow-prev" id="galleryPrevBtn" aria-label="Previous Photo">‹</button>
+      <button class="gallery-nav-arrow gallery-arrow-next" id="galleryNextBtn" aria-label="Next Photo">›</button>
+
+      <!-- Floating 3D Foreground Images (Crystal Clear, Natural Aspect Ratio, Floating in Space) -->
+      <div class="sticky-gallery-fg-layer">
+        <div class="sticky-gallery-fg-slide active" data-index="0" data-src="assets/romantic-1.png" data-title="Royal Palace Stroll" data-desc="Walking hand in hand through the historic corridors of Jaipur, sharing quiet whispers of forever.">
+          <div class="floating-3d-image-frame">
+            <img src="assets/romantic-1.png" alt="Royal Palace Stroll" class="floating-foreground-img" loading="eager" />
+          </div>
+          <div class="floating-photo-info">
+            <span class="floating-photo-counter">01 / 05</span>
+            <h3 class="floating-photo-title">Royal Palace Stroll</h3>
+            <p class="floating-photo-sub">Where Every Step Feels Like Magic</p>
+          </div>
+        </div>
+
+        <div class="sticky-gallery-fg-slide" data-index="1" data-src="assets/romantic-2.png" data-title="Golden Hour Embrace" data-desc="As the twilight sun dipped below the horizon, two souls found their sanctuary in each other.">
+          <div class="floating-3d-image-frame">
+            <img src="assets/romantic-2.png" alt="Golden Hour Embrace" class="floating-foreground-img" loading="eager" />
+          </div>
+          <div class="floating-photo-info">
+            <span class="floating-photo-counter">02 / 05</span>
+            <h3 class="floating-photo-title">Golden Hour Embrace</h3>
+            <p class="floating-photo-sub">Bathed in Sunlight &amp; Love</p>
+          </div>
+        </div>
+
+        <div class="sticky-gallery-fg-slide" data-index="2" data-src="assets/romantic-3.png" data-title="The Mountain Proposal" data-desc="Surrounded by fairy lights and cold mountain breezes, Jignesh asked Shreya for a lifetime together.">
+          <div class="floating-3d-image-frame">
+            <img src="assets/romantic-3.png" alt="The Mountain Proposal" class="floating-foreground-img" loading="eager" />
+          </div>
+          <div class="floating-photo-info">
+            <span class="floating-photo-counter">03 / 05</span>
+            <h3 class="floating-photo-title">The Mountain Proposal</h3>
+            <p class="floating-photo-sub">The Question That Changed Everything</p>
+          </div>
+        </div>
+
+        <div class="sticky-gallery-fg-slide" data-index="3" data-src="assets/romantic-4.png" data-title="Celebration of Love" data-desc="Dancing beneath a shower of fragrant marigold blossoms with hearts overflowing with gratitude.">
+          <div class="floating-3d-image-frame">
+            <img src="assets/romantic-4.png" alt="Celebration of Love" class="floating-foreground-img" loading="eager" />
+          </div>
+          <div class="floating-photo-info">
+            <span class="floating-photo-counter">04 / 05</span>
+            <h3 class="floating-photo-title">Celebration of Love</h3>
+            <p class="floating-photo-sub">Joyful Rhythms &amp; Infinite Laughter</p>
+          </div>
+        </div>
+
+        <div class="sticky-gallery-fg-slide" data-index="4" data-src="assets/romantic-5.png" data-title="Twilight Serenade at Lake Pichola" data-desc="Gliding peacefully upon calm waters under the moonlit Udaipur sky, dreaming of tomorrow.">
+          <div class="floating-3d-image-frame">
+            <img src="assets/romantic-5.png" alt="Twilight Serenade at Lake Pichola" class="floating-foreground-img" loading="eager" />
+          </div>
+          <div class="floating-photo-info">
+            <span class="floating-photo-counter">05 / 05</span>
+            <h3 class="floating-photo-title">Twilight Serenade at Lake Pichola</h3>
+            <p class="floating-photo-sub">Reflections of Eternal Devotion</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-wrapper" id="countdown">
+    <div class="section-header">
+      <span class="section-subtitle">Countdown to Forever</span>
+      <h2 class="section-title">The Auspicious Muhurat</h2>
+      <img src="assets/filigree-divider.svg" alt="" class="section-divider" />
+    </div>
+    <div class="countdown-container">
+      <div class="countdown-box">
+        <div class="countdown-val" id="cdDays">0</div>
+        <span class="countdown-label">Days</span>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-val" id="cdHours">0</div>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-val" id="cdMinutes">0</div>
+        <span class="countdown-label">Minutes</span>
+      </div>
+      <div class="countdown-box">
+        <div class="countdown-val" id="cdSeconds">0</div>
+        <span class="countdown-label">Seconds</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrapper" id="events">
+    <div class="section-header">
+      <span class="section-subtitle">Celebrations &amp; Ceremonies</span>
+      <h2 class="section-title">Wedding Itinerary</h2>
+      <img src="assets/filigree-divider.svg" alt="" class="section-divider" />
+    </div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-icon-circle">
+          <img src="assets/haldi.svg" alt="Haldi" />
+        </div>
+        <h3 class="event-name">Haldi Rasam</h3>
+        <div class="event-datetime">Monday, January 1 • 10:00 AM</div>
+        <p class="event-desc">Drenched in fragrant turmeric paste, golden marigold petals, and blessings of prosperity and radiance.</p>
+        <div class="event-meta">
+          <span>Courtyard Gardens</span>
+          <span class="event-attire">Yellow &amp; Marigold</span>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-icon-circle">
+          <img src="assets/music.svg" alt="Mehendi & Sangeet" />
+        </div>
+        <h3 class="event-name">Mehendi &amp; Sangeet</h3>
+        <div class="event-datetime">Monday, January 1 • 6:30 PM</div>
+        <p class="event-desc">Intricate henna art, scintillating musical performances, dholak beats, and lively dancing under the stars.</p>
+        <div class="event-meta">
+          <span>Royal Banquet Lawn</span>
+          <span class="event-attire">Indo-Western Glam</span>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-icon-circle">
+          <img src="assets/kalash.svg" alt="Baraat" />
+        </div>
+        <h3 class="event-name">Baraat &amp; Swagat</h3>
+        <div class="event-datetime">Tuesday, January 2 • 5:30 PM</div>
+        <p class="event-desc">The grand groom procession with joyous dhol rhythms, followed by the auspicious Milni garland greeting.</p>
+        <div class="event-meta">
+          <span>Palace Gateway</span>
+          <span class="event-attire">Traditional Ethnic</span>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-icon-circle">
+          <img src="assets/pheras.svg" alt="Pheras" />
+        </div>
+        <h3 class="event-name">Shubh Vivah (Pheras)</h3>
+        <div class="event-datetime">Tuesday, January 2 • 7:30 PM</div>
+        <p class="event-desc">The sacred Seven Vows (Saat Pheras) around the divine fire, solemnized with Vedic chants and varmala.</p>
+        <div class="event-meta">
+          <span>Mandap Amphitheatre</span>
+          <span class="event-attire">Royal Traditional</span>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-icon-circle">
+          <img src="assets/rings.svg" alt="Reception" />
+        </div>
+        <h3 class="event-name">Reception &amp; Dinner</h3>
+        <div class="event-datetime">Tuesday, January 2 • 9:00 PM</div>
+        <p class="event-desc">A lavish multi-course royal banquet to honor the newlyweds, surrounded by heartfelt congratulations.</p>
+        <div class="event-meta">
+          <span>Grand Heritage Ballroom</span>
+          <span class="event-attire">Formal Elegance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrapper" id="story">
+    <div class="section-header">
+      <span class="section-subtitle">A Tale of Two Hearts</span>
+      <h2 class="section-title">Our Journey</h2>
+      <img src="assets/filigree-divider.svg" alt="" class="section-divider" />
+    </div>
+    <div class="story-timeline">
+      <div class="story-card">
+        <div class="story-year">2021</div>
+        <div class="story-content">
+          <h4>Where Coffee Met Destiny</h4>
+          <p>A chance introduction on a golden autumn afternoon turned into a four-hour conversation about art, travel dreams, and classical poetry. We knew right then that something special had begun.</p>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-year">2024</div>
+        <div class="story-content">
+          <h4>The Mountain Proposal</h4>
+          <p>Surrounded by snow-capped peaks in Udaipur and warm flickering oil lamps, Jignesh asked the question that made both their hearts sing. With tears of pure joy, Shreya said yes!</p>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="story-year">2027</div>
+        <div class="story-content">
+          <h4>Two Families, One Celebration</h4>
+          <p>Today, as we step into this sacred chapter with our families and beloved friends, we are thrilled to share our joy, love, and future with each of you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrapper" id="venue">
+    <div class="section-header">
+      <span class="section-subtitle">Join Us At</span>
+      <h2 class="section-title">Venue &amp; Directions</h2>
+      <img src="assets/filigree-divider.svg" alt="" class="section-divider" />
+    </div>
+    <div class="venue-container">
+      <div class="venue-card">
+        <h3>The Grand Heritage Palace</h3>
+        <div class="venue-address">
+          123 anywhere st, any city, st 12345<br />
+          (Near Royal Gardens Lakefront)
+        </div>
+        <div class="venue-actions">
+          <a class="btn-primary" href="https://maps.google.com/?q=The+Grand+Heritage+Palace+123+Anywhere+St" target="_blank" rel="noopener noreferrer">📍 Open in Google Maps</a>
+          <button class="btn-secondary" id="copyAddressBtn">📋 Copy Address</button>
+        </div>
+      </div>
+      <div class="venue-map-preview">
+        <h4>Palace Location Preview</h4>
+        <div class="map-placeholder">
+          <span style="font-size: 32px;">🏰</span>
+          <strong>The Grand Heritage Palace</strong>
+          <small>Complimentary valet parking available</small>
+        </div>
+        <p style="font-size: 14.5px; font-style: italic; color: #6C584C;">
+          Airport: 25 mins drive • Railway Station: 15 mins drive
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-wrapper" id="blessings">
+    <div class="section-header">
+      <span class="section-subtitle">Shower Your Love</span>
+      <h2 class="section-title">Blessings &amp; Wishes</h2>
+      <img src="assets/filigree-divider.svg" alt="" class="section-divider" />
+    </div>
+    <div class="blessings-section">
+      <div class="blessings-form-card">
+        <h4>Leave a Blessing for the Couple</h4>
+        <p>Your loving thoughts and prayers make this celebration truly auspicious.</p>
+        <form id="blessingForm">
+          <input type="text" id="blessingAuthor" class="blessing-form-input" placeholder="Your Name (e.g. Uncle Ramesh / Meera)" required />
+          <textarea id="blessingMessage" class="blessing-form-input" rows="4" placeholder="Write your blessings and wishes for Shreya &amp; Jignesh..." required style="resize: vertical;"></textarea>
+          <button type="submit" class="blessing-btn-submit">Post Blessing &amp; Shower Flowers 🌸</button>
+        </form>
+      </div>
+      <div class="blessings-list" id="blessingsList">
+        <div class="blessing-item">
+          <div class="blessing-author">
+            <span>Ashok &amp; Sunita Verma</span>
+            <span class="blessing-date">Today</span>
+          </div>
+          <div class="blessing-text">"May your union be blessed with eternal happiness, laughter, and endless love. Heartiest congratulations to Shreya and Jignesh!"</div>
+        </div>
+        <div class="blessing-item">
+          <div class="blessing-author">
+            <span>Ramesh Dikshit &amp; Family</span>
+            <span class="blessing-date">Yesterday</span>
+          </div>
+          <div class="blessing-text">"Wishing both of you a wonderful journey as you build your new life together. Blessed to be part of your celebrations!"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hosts-card">
+      <h3>With Best Compliments From</h3>
+      <p>The Verma &amp; Dikshit Families</p>
+      <div class="hosts-names">
+        <div class="host-column">
+          <h5>Verma Family</h5>
+          <span>Grandparents: Smt &amp; Shri S. P. Verma</span>
+          <span>Brothers, Sisters &amp; Extended Family</span>
+        </div>
+        <div class="host-column">
+          <h5>Dikshit Family</h5>
+          <span>Grandparents: Smt &amp; Shri K. L. Dikshit</span>
+          <span>Brothers, Sisters &amp; Extended Family</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="romantic-modal-backdrop" id="romanticModal" style="display:none;">
+    <div class="romantic-modal-card">
+      <button class="romantic-modal-close" id="closeRomanticModal" aria-label="Close">&times;</button>
+      <div class="romantic-modal-body">
+        <img src="" alt="" id="modalPhotoImg" class="romantic-modal-img" />
+        <div class="romantic-modal-content">
+          <h3 id="modalPhotoTitle"></h3>
+          <h5 id="modalPhotoSub"></h5>
+          <p id="modalPhotoDesc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

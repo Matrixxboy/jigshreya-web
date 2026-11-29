@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <g id="mandala-group">
+  <circle cx="300" cy="300" r="28" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <circle cx="300" cy="300" r="52" stroke="#F3D5B5" stroke-width="1.2" stroke-dasharray="3, 4" fill="none" />
+  <circle cx="300" cy="300" r="85" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <circle cx="300" cy="300" r="125" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <circle cx="300" cy="300" r="168" stroke="#F3D5B5" stroke-width="1.2" stroke-dasharray="3, 4" fill="none" />
+  <circle cx="300" cy="300" r="215" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <circle cx="300" cy="300" r="260" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <circle cx="300" cy="300" r="275" stroke="#F3D5B5" stroke-width="1.2" stroke-dasharray="3, 4" fill="none" />
+  <path d="M 327.3,293.9 Q 357.2,300.0 352.0,300.0 Q 357.2,300.0 327.3,306.1" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 323.6,315.0 Q 340.4,340.4 336.8,336.8 Q 340.4,340.4 315.0,323.6" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 306.1,327.3 Q 300.0,357.2 300.0,352.0 Q 300.0,357.2 293.9,327.3" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 285.0,323.6 Q 259.6,340.4 263.2,336.8 Q 259.6,340.4 276.4,315.0" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 272.7,306.1 Q 242.8,300.0 248.0,300.0 Q 242.8,300.0 272.7,293.9" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 276.4,285.0 Q 259.6,259.6 263.2,263.2 Q 259.6,259.6 285.0,276.4" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 293.9,272.7 Q 300.0,242.8 300.0,248.0 Q 300.0,242.8 306.1,272.7" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 315.0,276.4 Q 340.4,259.6 336.8,263.2 Q 340.4,259.6 323.6,285.0" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 383.4,283.4 Q 418.4,290.7 425.0,300.0 Q 418.4,309.3 383.4,316.6" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="385.0" y1="300.0" x2="425.0" y2="300.0" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 383.4,316.6 Q 412.9,336.7 415.5,347.8 Q 405.8,353.9 370.7,347.2" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="378.5" y1="332.5" x2="415.5" y2="347.8" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 370.7,347.2 Q 390.3,377.1 388.4,388.4 Q 377.1,390.3 347.2,370.7" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="360.1" y1="360.1" x2="388.4" y2="388.4" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 347.2,370.7 Q 353.9,405.8 347.8,415.5 Q 336.7,412.9 316.6,383.4" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="332.5" y1="378.5" x2="347.8" y2="415.5" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 316.6,383.4 Q 309.3,418.4 300.0,425.0 Q 290.7,418.4 283.4,383.4" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="300.0" y1="385.0" x2="300.0" y2="425.0" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 283.4,383.4 Q 263.3,412.9 252.2,415.5 Q 246.1,405.8 252.8,370.7" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="267.5" y1="378.5" x2="252.2" y2="415.5" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 252.8,370.7 Q 222.9,390.3 211.6,388.4 Q 209.7,377.1 229.3,347.2" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="239.9" y1="360.1" x2="211.6" y2="388.4" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 229.3,347.2 Q 194.2,353.9 184.5,347.8 Q 187.1,336.7 216.6,316.6" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="221.5" y1="332.5" x2="184.5" y2="347.8" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 216.6,316.6 Q 181.6,309.3 175.0,300.0 Q 181.6,290.7 216.6,283.4" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="215.0" y1="300.0" x2="175.0" y2="300.0" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 216.6,283.4 Q 187.1,263.3 184.5,252.2 Q 194.2,246.1 229.3,252.8" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="221.5" y1="267.5" x2="184.5" y2="252.2" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 229.3,252.8 Q 209.7,222.9 211.6,211.6 Q 222.9,209.7 252.8,229.3" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="239.9" y1="239.9" x2="211.6" y2="211.6" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 252.8,229.3 Q 246.1,194.2 252.2,184.5 Q 263.3,187.1 283.4,216.6" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="267.5" y1="221.5" x2="252.2" y2="184.5" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 283.4,216.6 Q 290.7,181.6 300.0,175.0 Q 309.3,181.6 316.6,216.6" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="300.0" y1="215.0" x2="300.0" y2="175.0" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 316.6,216.6 Q 336.7,187.1 347.8,184.5 Q 353.9,194.2 347.2,229.3" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="332.5" y1="221.5" x2="347.8" y2="184.5" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 347.2,229.3 Q 377.1,209.7 388.4,211.6 Q 390.3,222.9 370.7,252.8" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="360.1" y1="239.9" x2="388.4" y2="211.6" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 370.7,252.8 Q 405.8,246.1 415.5,252.2 Q 412.9,263.3 383.4,283.4" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <line x1="378.5" y1="267.5" x2="415.5" y2="252.2" stroke="#F3D5B5" stroke-width="0.8" stroke-opacity="0.7" />
+  <path d="M 468.0,300.0 Q 538.0,323.4 555.0,350.7 Q 528.9,369.4 455.2,364.3" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 482.4,314.4 Q 516.5,310.5 533.4,346.4 Q 507.7,354.7 474.0,356.6" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="564.8" cy="352.7" r="2.2" fill="#F3D5B5" />
+  <path d="M 455.2,364.3 Q 511.0,412.8 516.2,444.4 Q 484.9,451.7 418.8,418.8" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 463.1,383.1 Q 490.5,396.2 497.9,432.2 Q 465.5,433.7 439.2,418.8" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="524.5" cy="450.0" r="2.2" fill="#F3D5B5" />
+  <path d="M 418.8,418.8 Q 451.7,484.9 444.4,516.2 Q 412.8,511.0 364.3,455.2" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 418.8,439.2 Q 433.7,465.5 432.2,497.9 Q 396.2,490.5 383.1,463.1" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="450.0" cy="524.5" r="2.2" fill="#F3D5B5" />
+  <path d="M 364.3,455.2 Q 369.4,528.9 350.7,555.0 Q 323.4,538.0 300.0,468.0" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 356.6,474.0 Q 354.7,507.7 346.4,533.4 Q 310.5,516.5 314.4,482.4" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="352.7" cy="564.8" r="2.2" fill="#F3D5B5" />
+  <path d="M 300.0,468.0 Q 276.6,538.0 249.3,555.0 Q 230.6,528.9 235.7,455.2" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 285.6,482.4 Q 265.5,516.5 253.6,533.4 Q 221.3,507.7 243.4,474.0" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="247.3" cy="564.8" r="2.2" fill="#F3D5B5" />
+  <path d="M 235.7,455.2 Q 187.2,511.0 155.6,516.2 Q 148.3,484.9 181.2,418.8" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 216.9,463.1 Q 179.8,490.5 167.8,497.9 Q 142.3,465.5 181.2,439.2" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="150.0" cy="524.5" r="2.2" fill="#F3D5B5" />
+  <path d="M 181.2,418.8 Q 115.1,451.7 83.8,444.4 Q 89.0,412.8 144.8,364.3" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 160.8,418.8 Q 110.5,433.7 102.1,432.2 Q 85.5,396.2 136.9,383.1" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="75.5" cy="450.0" r="2.2" fill="#F3D5B5" />
+  <path d="M 144.8,364.3 Q 71.1,369.4 45.0,350.7 Q 62.0,323.4 132.0,300.0" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 126.0,356.6 Q 68.3,354.7 66.6,346.4 Q 59.5,310.5 117.6,314.4" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="35.2" cy="352.7" r="2.2" fill="#F3D5B5" />
+  <path d="M 132.0,300.0 Q 62.0,276.6 45.0,249.3 Q 71.1,230.6 144.8,235.7" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 117.6,285.6 Q 59.5,265.5 66.6,253.6 Q 68.3,221.3 126.0,243.4" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="35.2" cy="247.3" r="2.2" fill="#F3D5B5" />
+  <path d="M 144.8,235.7 Q 89.0,187.2 83.8,155.6 Q 115.1,148.3 181.2,181.2" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 136.9,216.9 Q 85.5,179.8 102.1,167.8 Q 110.5,142.3 160.8,181.2" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="75.5" cy="150.0" r="2.2" fill="#F3D5B5" />
+  <path d="M 181.2,181.2 Q 148.3,115.1 155.6,83.8 Q 187.2,89.0 235.7,144.8" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 181.2,160.8 Q 142.3,110.5 167.8,102.1 Q 179.8,85.5 216.9,136.9" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="150.0" cy="75.5" r="2.2" fill="#F3D5B5" />
+  <path d="M 235.7,144.8 Q 230.6,71.1 249.3,45.0 Q 276.6,62.0 300.0,132.0" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 243.4,126.0 Q 221.3,68.3 253.6,66.6 Q 265.5,59.5 285.6,117.6" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="247.3" cy="35.2" r="2.2" fill="#F3D5B5" />
+  <path d="M 300.0,132.0 Q 323.4,62.0 350.7,45.0 Q 369.4,71.1 364.3,144.8" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 314.4,117.6 Q 310.5,59.5 346.4,66.6 Q 354.7,68.3 356.6,126.0" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="352.7" cy="35.2" r="2.2" fill="#F3D5B5" />
+  <path d="M 364.3,144.8 Q 412.8,89.0 444.4,83.8 Q 451.7,115.1 418.8,181.2" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 383.1,136.9 Q 396.2,85.5 432.2,102.1 Q 433.7,110.5 418.8,160.8" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="450.0" cy="75.5" r="2.2" fill="#F3D5B5" />
+  <path d="M 418.8,181.2 Q 484.9,148.3 516.2,155.6 Q 511.0,187.2 455.2,235.7" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 439.2,181.2 Q 465.5,142.3 497.9,167.8 Q 490.5,179.8 463.1,216.9" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="524.5" cy="150.0" r="2.2" fill="#F3D5B5" />
+  <path d="M 455.2,235.7 Q 528.9,230.6 555.0,249.3 Q 538.0,276.6 468.0,300.0" stroke="#F3D5B5" stroke-width="1.2" fill="none" />
+  <path d="M 474.0,243.4 Q 507.7,221.3 533.4,253.6 Q 516.5,265.5 482.4,285.6" stroke="#F3D5B5" stroke-width="0.9" fill="none" stroke-opacity="0.8" />
+  <circle cx="564.8" cy="247.3" r="2.2" fill="#F3D5B5" />
+  <circle cx="575.0" cy="300.0" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="569.7" cy="353.6" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="554.1" cy="405.2" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="528.7" cy="452.8" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="494.5" cy="494.5" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="452.8" cy="528.7" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="405.2" cy="554.1" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="353.6" cy="569.7" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="300.0" cy="575.0" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="246.4" cy="569.7" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="194.8" cy="554.1" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="147.2" cy="528.7" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="105.5" cy="494.5" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="71.3" cy="452.8" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="45.9" cy="405.2" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="30.3" cy="353.6" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="25.0" cy="300.0" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="30.3" cy="246.4" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="45.9" cy="194.8" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="71.3" cy="147.2" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="105.5" cy="105.5" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="147.2" cy="71.3" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="194.8" cy="45.9" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="246.4" cy="30.3" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="300.0" cy="25.0" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="353.6" cy="30.3" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="405.2" cy="45.9" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="452.8" cy="71.3" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="494.5" cy="105.5" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="528.7" cy="147.2" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="554.1" cy="194.8" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  <circle cx="569.7" cy="246.4" r="1.5" fill="#F3D5B5" opacity="0.85" />
+  </g>
+</svg>

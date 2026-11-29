@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <!-- Havan Kund Copper Pyramid Base -->
+  <path d="M20 65 L28 85 L72 85 L80 65 Z" fill="#9C441E" stroke="#E07A5F" stroke-width="2" />
+  <!-- Step 2 -->
+  <path d="M24 65 L28 60 L72 60 L76 65 Z" fill="#B55B32" stroke="#E07A5F" stroke-width="1.5" />
+  <!-- Sacred Fire Flames -->
+  <path d="M50 22 C55 35 68 45 60 58 C55 64 45 64 40 58 C32 45 45 35 50 22 Z" fill="#F48C06" />
+  <path d="M50 32 C53 40 60 48 56 56 C53 60 47 60 44 56 C40 48 47 40 50 32 Z" fill="#FAA307" />
+  <path d="M50 42 C51 46 54 50 52 54 C51 56 49 56 48 54 C46 50 49 46 50 42 Z" fill="#FFBA08" />
+  <!-- Wood logs -->
+  <path d="M30 62 L70 58 M32 58 L68 62" stroke="#4A2810" stroke-width="3.5" stroke-linecap="round" />
+</svg>
