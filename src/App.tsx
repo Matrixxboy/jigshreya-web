@@ -4,13 +4,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-interface Blessing {
-  id: string
-  name: string
-  text: string
-  date: string
-}
-
 interface RomanticPhoto {
   id: string
   src: string
@@ -79,73 +72,47 @@ export default function App() {
   const [activePhoto, setActivePhoto] = useState<RomanticPhoto | null>(null)
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0)
 
-  const [blessingForm, setBlessingForm] = useState({
-    name: '',
-    message: ''
-  })
-
-  const [blessings, setBlessings] = useState<Blessing[]>([
-    {
-      id: '1',
-      name: 'Ashok & Sunita Verma',
-      text: 'May your union be blessed with eternal happiness, laughter, and endless love. Heartiest congratulations to Shreya and Jignesh!',
-      date: 'Today'
-    },
-    {
-      id: '2',
-      name: 'Ramesh Dikshit & Family',
-      text: 'Wishing both of you a wonderful journey as you build your new life together. Blessed to celebrate with you!',
-      date: 'Yesterday'
-    },
-    {
-      id: '3',
-      name: 'Priyanka & Rohan Mehta',
-      text: 'Can not wait to dance at the Sangeet and celebrate this majestic wedding! Lots of love to Shreya and Jignesh!',
-      date: '2 days ago'
-    }
-  ])
-
   const romanticPhotos: RomanticPhoto[] = [
     {
       id: '1',
-      src: '/assets/romantic-1.png',
-      title: 'Royal Palace Stroll',
-      subtitle: 'Where Every Step Feels Like Magic',
-      desc: 'Walking hand in hand through the historic corridors of Jaipur, sharing quiet whispers of forever.'
+      src: '/images/1.png',
+      title: 'A Walk to Remember',
+      subtitle: 'Some Moments Feel Like a Dream',
+      desc: 'Wandering through beautiful streets, sharing smiles, little conversations, and the kind of moments that make everything feel special.'
     },
     {
       id: '2',
-      src: '/assets/romantic-2.png',
-      title: 'Golden Hour Embrace',
-      subtitle: 'Bathed in Sunlight & Love',
-      desc: 'As the twilight sun dipped below the horizon, two souls found their sanctuary in each other.'
+      src: '/images/2.png',
+      title: 'Under the Golden Sky',
+      subtitle: 'A Little Sunshine, A Lot of Happiness',
+      desc: 'With the warmth of the evening sun and a beautiful view, even the simplest moments become memories worth keeping.'
     },
     {
       id: '3',
-      src: '/assets/romantic-3.png',
-      title: 'The Mountain Proposal',
-      subtitle: 'The Question That Changed Everything',
-      desc: 'Surrounded by fairy lights and cold mountain breezes, Jignesh asked Shreya for a lifetime together.'
+      src: '/images/3.png',
+      title: 'A Moment Close to Heart',
+      subtitle: 'Where Words Are Never Needed',
+      desc: 'A beautiful moment surrounded by nature, gentle smiles, and the comfort of simply being together.'
     },
     {
       id: '4',
-      src: '/assets/romantic-4.png',
-      title: 'Celebration of Love',
-      subtitle: 'Joyful Rhythms & Infinite Laughter',
-      desc: 'Dancing beneath a shower of fragrant marigold blossoms with hearts overflowing with gratitude.'
+      src: '/images/4.png',
+      title: 'Happiness in Every Frame',
+      subtitle: 'A Celebration of Little Things',
+      desc: 'Among flowers, music, and cheerful faces, every laugh becomes a memory and every moment brings a little more joy.'
     },
     {
       id: '5',
-      src: '/assets/romantic-5.png',
-      title: 'Twilight Serenade at Lake Pichola',
-      subtitle: 'Reflections of Eternal Devotion',
-      desc: 'Gliding peacefully upon calm waters under the moonlit Udaipur sky, dreaming of tomorrow.'
+      src: '/images/5.png',
+      title: 'Love by the Lakeside',
+      subtitle: 'Beautiful Views, Beautiful Company',
+      desc: 'A peaceful evening by the water, sharing quiet smiles and enjoying the beauty of a moment that feels truly special.'
     }
   ]
 
   const triggerFlowerShowerRef = useRef<(() => void) | null>(null)
 
-  const weddingTargetDate = useMemo(() => new Date('2027-01-02T19:30:00'), [])
+  const weddingTargetDate = useMemo(() => new Date('2027-01-04T19:15:00'), [])
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -206,7 +173,7 @@ export default function App() {
     audio.play().then(() => {
       setIsPlayingAudio(true)
       showToast(`Playing ${PLAYLIST[index].title} 🎵`)
-    }).catch(() => {})
+    }).catch(() => { })
   }
 
   const playNextSong = () => {
@@ -219,7 +186,7 @@ export default function App() {
         audio.play().then(() => {
           setIsPlayingAudio(true)
           showToast(`Playing ${PLAYLIST[next].title} 🎵`)
-        }).catch(() => {})
+        }).catch(() => { })
       }
       return next
     })
@@ -240,7 +207,7 @@ export default function App() {
         audio.play().then(() => {
           setIsPlayingAudio(true)
           showToast(`Playing ${PLAYLIST[next].title} 🎵`)
-        }).catch(() => {})
+        }).catch(() => { })
       }
       return next
     })
@@ -297,7 +264,7 @@ export default function App() {
       if (isUserMutedRef.current) return
       audio.play().then(() => {
         setIsPlayingAudio(true)
-      }).catch(() => {})
+      }).catch(() => { })
     }
 
     tryStart()
@@ -335,7 +302,7 @@ export default function App() {
   useEffect(() => {
     const video = document.querySelector('.hero-bg-video') as HTMLVideoElement | null
     if (video) {
-      video.play().catch(() => {})
+      video.play().catch(() => { })
     }
   }, [])
 
@@ -569,30 +536,12 @@ export default function App() {
     return () => ctx.revert()
   }, [])
 
-  const handleBlessingSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (blessingForm.name.trim() && blessingForm.message.trim()) {
-      const newBlessing: Blessing = {
-        id: Date.now().toString(),
-        name: blessingForm.name.trim(),
-        text: blessingForm.message.trim(),
-        date: 'Just now'
-      }
-      setBlessings([newBlessing, ...blessings])
-      setBlessingForm({ name: '', message: '' })
-      if (triggerFlowerShowerRef.current) {
-        triggerFlowerShowerRef.current()
-      }
-      showToast('Thank you for your blessings!')
-    }
-  }
-
   const copyAddress = () => {
-    navigator.clipboard.writeText('The Grand Heritage Palace, 123 Royal Palms Avenue, Jaipur, Rajasthan 302001')
+    navigator.clipboard.writeText('Limbayat, Surat, Gujarat (Bride Residence: Jolwa, Surat)')
     showToast('Address copied to clipboard!')
   }
 
-  const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Wedding of Shreya & Jignesh')}&dates=20270102T140000Z/20270102T170000Z&details=${encodeURIComponent('Wedding ceremony of Shreya and Jignesh. We warmly invite you to join us on our special day!')}&location=${encodeURIComponent('The Grand Heritage Palace, 123 Royal Palms Avenue, Jaipur')}`
+  const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Wedding of Avinash (Jignesh) & Palak (Shreya)')}&dates=20270104T134500Z/20270104T171500Z&details=${encodeURIComponent('Auspicious Shubh Vivah (Goraj Muhurat) of Avinash (Jignesh), son of Smt. Ushabai & Shri. Gyaneshwar Ramsingh Patil, and Palak (Shreya), daughter of Smt. Sharda & Shri. Ravindra Mahadeorao Dhengekar. Shaka Year 1948, Margashirsha Vadya 12.')}&location=${encodeURIComponent('Limbayat, Surat, Gujarat')}`
 
   return (
     <>
@@ -616,7 +565,7 @@ export default function App() {
         <a href="#events" className="nav-link">Events</a>
         <a href="#story" className="nav-link">Our Story</a>
         <a href="#venue" className="nav-link">Venue</a>
-        <a href="#blessings" className="nav-link">Blessings</a>
+        <a href="#family" className="nav-link">Family</a>
       </nav>
 
       {/* Floating Action Buttons */}
@@ -899,25 +848,29 @@ export default function App() {
                 </div>
 
                 <div className="typo-block parents-bride text-lg" id="parentsBride">
-                  <span>Mr Manish Verma</span>
-                  <span>&amp; Mrs Pooja Verma</span>
+                  <span>Smt. Ushabai</span>
+                  <span>&amp; Shri. Gyaneshwar Ramsingh Patil</span>
                 </div>
 
                 <div className="typo-block invite-line" id="inviteLine">
                   <span>cordially invite you to the wedding of their</span>
-                  <span className="daughter-word">daughter</span>
+                  <span className="daughter-word">son</span>
                 </div>
 
                 <div className="typo-block couple-hero" id="coupleHero">
-                  <h1 className="couple-name bride-name" id="brideName">Shreya</h1>
+                  <h1 className="couple-name bride-name" id="brideName">
+                    Avinash <span className="couple-aka">(Jignesh)</span>
+                  </h1>
                   <div className="connector-amp" id="connectorAmp">&amp;</div>
-                  <h1 className="couple-name groom-name" id="groomName">Jignesh</h1>
+                  <h1 className="couple-name groom-name" id="groomName">
+                    Palak <span className="couple-aka">(Shreya)</span>
+                  </h1>
                 </div>
 
                 <div className="typo-block parents-groom" id="parentsGroom">
-                  <span className="son-of-word">son of</span>
-                  <span>Mr Rajnish Dikshit</span>
-                  <span>&amp; Mrs Mayuri Dikshit</span>
+                  <span className="son-of-word">daughter of</span>
+                  <span>Smt. Sharda</span>
+                  <span>&amp; Shri. Ravindra Mahadeorao Dhengekar</span>
                 </div>
 
                 <div className="filigree-divider-wrap" id="filigreeDivider">
@@ -925,18 +878,18 @@ export default function App() {
                 </div>
 
                 <div className="typo-block event-lead" id="eventLead">
-                  <span>which will be conducted on</span>
+                  <span>Shubh Vivah • Shaka Year 1948, Margashirsha Vadya 12</span>
                 </div>
 
                 <div className="typo-block date-time" id="dateTime">
-                  <strong className="date-text">Tuesday, January 2</strong>
-                  <span className="time-text">7:30 pm onwards</span>
+                  <strong className="date-text">Monday, 4 January 2027</strong>
+                  <span className="time-text">7:15 PM (Goraj Muhurat)</span>
                 </div>
 
                 <div className="typo-block venue" id="venue">
                   <span className="at-word">at</span>
-                  <span>The Grand Heritage Palace</span>
-                  <span>123 anywhere st, any city, st 12345</span>
+                  <span>Limbayat, Surat</span>
+                  <span>Native: Devgaon, Taluka Chopda, Dist. Jalgaon</span>
                 </div>
 
                 <div className="hero-action-buttons" id="heroActionButtons">
@@ -1047,7 +1000,7 @@ export default function App() {
           ========================================================= */}
       <section className="section-wrapper" id="countdown">
         <div className="section-header">
-          <span className="section-subtitle">Countdown to Forever</span>
+          <span className="section-subtitle">Monday, 4 January 2027 • 7:15 PM (Goraj Muhurat)</span>
           <h2 className="section-title">The Auspicious Muhurat</h2>
           <img src="/assets/filigree-divider.svg" alt="" className="section-divider" />
         </div>
@@ -1070,6 +1023,9 @@ export default function App() {
             <span className="countdown-label">Seconds</span>
           </div>
         </div>
+        <p className="countdown-panchang-note">
+          Shaka Year 1948 • Margashirsha • Vadya 12
+        </p>
       </section>
 
       {/* =========================================================
@@ -1089,13 +1045,13 @@ export default function App() {
               <img src="/assets/haldi.svg" alt="Haldi" />
             </div>
             <h3 className="event-name">Haldi Rasam</h3>
-            <div className="event-datetime">2 January (Tuesday)</div>
-            <div className="event-time">Time : 5:30 PM</div>
+            <div className="event-datetime">4 January 2027 (Monday)</div>
+            <div className="event-time">Time : 10:00 AM</div>
             <p className="event-desc">
               Drenched in fragrant turmeric paste, golden marigold petals, and blessings of prosperity and radiance.
             </p>
             <div className="event-meta">
-              <span>Courtyard Gardens</span>
+              <span>Limbayat, Surat</span>
               <span className="event-attire">Yellow &amp; Marigold</span>
             </div>
           </div>
@@ -1106,13 +1062,13 @@ export default function App() {
               <img src="/assets/music.svg" alt="Mehendi & Sangeet" />
             </div>
             <h3 className="event-name">Mehendi &amp; Sangeet</h3>
-            <div className="event-datetime">1 January (Monday)</div>
-            <div className="event-time">time 6:30 PM</div>
+            <div className="event-datetime">3 January 2027 (Sunday)</div>
+            <div className="event-time">Time : 6:30 PM</div>
             <p className="event-desc">
               Intricate henna art, scintillating musical performances, dholak beats, and lively dancing under the stars.
             </p>
             <div className="event-meta">
-              <span>Royal Banquet Lawn</span>
+              <span>Limbayat, Surat</span>
               <span className="event-attire">Indo-Western Glam</span>
             </div>
           </div>
@@ -1123,13 +1079,13 @@ export default function App() {
               <img src="/assets/kalash.svg" alt="Baraat" />
             </div>
             <h3 className="event-name">Baraat &amp; Swagat</h3>
-            <div className="event-datetime">2 January (Tuesday)</div>
+            <div className="event-datetime">4 January 2027 (Monday)</div>
             <div className="event-time">Time : 5:30 PM</div>
             <p className="event-desc">
               The grand groom procession with joyous dhol rhythms, followed by the auspicious Milni garland greeting.
             </p>
             <div className="event-meta">
-              <span>Palace Gateway</span>
+              <span>Surat Wedding Venue</span>
               <span className="event-attire">Traditional Ethnic</span>
             </div>
           </div>
@@ -1139,14 +1095,14 @@ export default function App() {
             <div className="event-icon-circle">
               <img src="/assets/pheras.svg" alt="Pheras" />
             </div>
-            <h3 className="event-name">Shubh Vivah (Pheras)</h3>
-            <div className="event-datetime">2 January (Tuesday)</div>
-            <div className="event-time">Time : 5:30 PM</div>
+            <h3 className="event-name">Shubh Vivah (Goraj Muhurat)</h3>
+            <div className="event-datetime">4 January 2027 (Monday)</div>
+            <div className="event-time">Time : 7:15 PM</div>
             <p className="event-desc">
-              The sacred Seven Vows (Saat Pheras) around the divine fire, solemnized with Vedic chants and varmala.
+              Sacred Seven Vows on Shaka Year 1948, Margashirsha Vadya 12 during the auspicious Goraj Muhurat.
             </p>
             <div className="event-meta">
-              <span>Mandap Amphitheatre</span>
+              <span>Wedding Mandap, Surat</span>
               <span className="event-attire">Royal Traditional</span>
             </div>
           </div>
@@ -1157,13 +1113,13 @@ export default function App() {
               <img src="/assets/rings.svg" alt="Reception" />
             </div>
             <h3 className="event-name">Reception &amp; Dinner</h3>
-            <div className="event-datetime">2 January (Tuesday)</div>
-            <div className="event-time">Time : 5:30 PM</div>
+            <div className="event-datetime">4 January 2027 (Monday)</div>
+            <div className="event-time">Time : 8:30 PM onwards</div>
             <p className="event-desc">
-              A lavish multi-course royal banquet to honor the newlyweds, surrounded by heartfelt congratulations.
+              A warm royal feast to honor Avinash (Jignesh) &amp; Palak (Shreya), surrounded by heartfelt blessings.
             </p>
             <div className="event-meta">
-              <span>Grand Heritage Ballroom</span>
+              <span>Surat Banquet</span>
               <span className="event-attire">Formal Elegance</span>
             </div>
           </div>
@@ -1182,21 +1138,21 @@ export default function App() {
 
         <div className="story-timeline">
           <div className="story-card">
-            <div className="story-year">2021</div>
+            <div className="story-year">Groom</div>
             <div className="story-content">
-              <h4>Where Coffee Met Destiny</h4>
+              <h4>Avinash (Jignesh) — Aeronautical Engineer</h4>
               <p>
-                A chance introduction on a golden autumn afternoon turned into a four-hour conversation about art, travel dreams, and classical poetry. We knew right then that something special had begun.
+                Grandson of Late Shri. Ramsingh Mahadu Patil &amp; second son of Smt. Ushabai and Shri. Gyaneshwar Ramsingh Patil. Rooted in Devgaon (Chopda, Jalgaon) and residing in Limbayat, Surat.
               </p>
             </div>
           </div>
 
           <div className="story-card">
-            <div className="story-year">2024</div>
+            <div className="story-year">Bride</div>
             <div className="story-content">
-              <h4>The Mountain Proposal</h4>
+              <h4>Palak (Shreya) — MBA</h4>
               <p>
-                Surrounded by snow-capped peaks in Udaipur and warm flickering oil lamps, Jignesh asked the question that made both their hearts sing. With tears of pure joy, Shreya said yes!
+                Granddaughter of Shri. Mahadeorao Nathuji Dhengekar &amp; beloved daughter of Smt. Sharda and Shri. Ravindra Mahadeorao Dhengekar, residing in Jolwa, Surat.
               </p>
             </div>
           </div>
@@ -1206,7 +1162,7 @@ export default function App() {
             <div className="story-content">
               <h4>Two Families, One Celebration</h4>
               <p>
-                Today, as we step into this sacred chapter with our families and beloved friends, we are thrilled to share our joy, love, and future with each of you.
+                On Monday, 4 January 2027 (Shaka Year 1948, Margashirsha Vadya 12) at 7:15 PM Goraj Muhurat, the Patil &amp; Dhengekar families unite to bless Avinash &amp; Palak&apos;s lifelong journey together.
               </p>
             </div>
           </div>
@@ -1219,21 +1175,22 @@ export default function App() {
       <section className="section-wrapper" id="venue">
         <div className="section-header">
           <span className="section-subtitle">Join Us At</span>
-          <h2 className="section-title">Venue &amp; Directions</h2>
+          <h2 className="section-title">Residences &amp; Venue</h2>
           <img src="/assets/filigree-divider.svg" alt="" className="section-divider" />
         </div>
 
         <div className="venue-container">
           <div className="venue-card">
-            <h3>The Grand Heritage Palace</h3>
+            <h3>Limbayat, Surat</h3>
             <div className="venue-address">
-              123 anywhere st, any city, st 12345<br />
-              (Near Royal Gardens Lakefront)
+              Groom&apos;s Present Residence: Limbayat, Surat<br />
+              Native Residence: Devgaon, Taluka Chopda, District Jalgaon<br />
+              Bride&apos;s Residence: Jolwa, Surat
             </div>
             <div className="venue-actions">
               <a
                 className="btn-primary"
-                href="https://maps.google.com/?q=The+Grand+Heritage+Palace+123+Anywhere+St"
+                href="https://maps.google.com/?q=Limbayat,Surat,Gujarat"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -1246,85 +1203,159 @@ export default function App() {
           </div>
 
           <div className="venue-map-preview">
-            <h4>Palace Location Preview</h4>
+            <h4>Ceremony &amp; Family Locations</h4>
             <div className="map-placeholder">
               <span style={{ fontSize: '32px' }}>🏰</span>
-              <strong>The Grand Heritage Palace</strong>
-              <small>Complimentary valet parking available</small>
+              <strong>Surat, Gujarat</strong>
+              <small>Limbayat (Patil Family) • Jolwa (Dhengekar Family)</small>
             </div>
             <p style={{ fontSize: '14.5px', fontStyle: 'italic', color: '#6C584C' }}>
-              Airport: 25 mins drive • Railway Station: 15 mins drive
+              Native Place: Devgaon, Taluka Chopda, District Jalgaon
             </p>
           </div>
         </div>
       </section>
 
       {/* =========================================================
-          SECTION 6: GUEST BLESSINGS WALL
+          SECTION 6: FORMAL INVITATION & FAMILY MEMBER LIST
           ========================================================= */}
-      <section className="section-wrapper" id="blessings">
+      <section className="section-wrapper" id="family">
         <div className="section-header">
-          <span className="section-subtitle">Shower Your Love</span>
-          <h2 className="section-title">Blessings &amp; Wishes</h2>
+          <span className="section-subtitle">Cordial Invitation</span>
+          <h2 className="section-title">Invitation &amp; Family</h2>
           <img src="/assets/filigree-divider.svg" alt="" className="section-divider" />
         </div>
 
-        <div className="blessings-section">
-          <div className="blessings-form-card">
-            <h4>Leave a Blessing for the Couple</h4>
-            <p>Your loving thoughts and prayers make this celebration truly auspicious.</p>
-            <form onSubmit={handleBlessingSubmit}>
-              <input
-                type="text"
-                className="blessing-form-input"
-                placeholder="Your Name (e.g. Uncle Ramesh / Meera)"
-                value={blessingForm.name}
-                onChange={(e) => setBlessingForm({ ...blessingForm, name: e.target.value })}
-                required
-              />
-              <textarea
-                className="blessing-form-input"
-                rows={4}
-                placeholder="Write your blessings and wishes for Shreya & Jignesh..."
-                value={blessingForm.message}
-                onChange={(e) => setBlessingForm({ ...blessingForm, message: e.target.value })}
-                required
-                style={{ resize: 'vertical' }}
-              />
-              <button type="submit" className="blessing-btn-submit">
-                Post Blessing &amp; Shower Flowers 🌸
-              </button>
-            </form>
-          </div>
+        {/* Invitation Form Card */}
+        <div className="invitation-form-sheet">
+          <div className="invitation-inner-border">
+            <div className="invitation-shloka">
+              <img src="/assets/ganesha.svg" alt="Lord Ganesha" className="invitation-ganesha-icon" />
+              <span>|| Shree Ganeshay Namah ||</span>
+            </div>
 
-          <div className="blessings-list">
-            {blessings.map((b) => (
-              <div key={b.id} className="blessing-item">
-                <div className="blessing-author">
-                  <span>{b.name}</span>
-                  <span className="blessing-date">{b.date}</span>
-                </div>
-                <div className="blessing-text">"{b.text}"</div>
+            <p className="invitation-intro">
+              With immense joy and happiness, we cordially invite you and your entire family to grace the auspicious wedding ceremony of
+            </p>
+
+            <div className="invitation-couple-banner">
+              <span>Avinash <small className="banner-aka">(Jignesh)</small></span>
+              <span className="couple-banner-amp">&amp;</span>
+              <span>Palak <small className="banner-aka">(Shreya)</small></span>
+            </div>
+
+            <div className="invitation-hosts-row">
+              <div className="invitation-host-block">
+                <span className="host-role-tag">The Groom • Aeronautical Engineer</span>
+                <strong>Avinash (Jignesh) Patil</strong>
+                <span className="host-subline">Second son of Smt. Ushabai &amp; Shri. Gyaneshwar Ramsingh Patil</span>
+                <span className="host-subline">Grandson of Late Shri. Ramsingh Mahadu Patil</span>
+                <span className="host-subline">Native: Devgaon, Chopda, Jalgaon • Present: Limbayat, Surat</span>
               </div>
-            ))}
+              <span className="invitation-host-amp">&amp;</span>
+              <div className="invitation-host-block">
+                <span className="host-role-tag">The Bride • MBA</span>
+                <strong>Palak (Shreya) Dhengekar</strong>
+                <span className="host-subline">Beloved daughter of Smt. Sharda &amp; Shri. Ravindra Mahadeorao Dhengekar</span>
+                <span className="host-subline">Granddaughter of Shri. Mahadeorao Nathuji Dhengekar</span>
+                <span className="host-subline">Residence: Jolwa, Surat</span>
+              </div>
+            </div>
+
+            <p className="invitation-request">
+              Your gracious presence and blessings will make this special occasion even more memorable. We sincerely request you to join us with your family and bless the newlyweds as they begin their beautiful journey together.
+            </p>
+
+            <div className="invitation-details-table">
+              <div className="invitation-detail-row">
+                <span className="detail-label">Shubh Vivah</span>
+                <span className="detail-value">Monday, 4 January 2027 (04/01/2027)</span>
+              </div>
+              <div className="invitation-detail-row">
+                <span className="detail-label">Muhurat</span>
+                <span className="detail-value">7:15 PM • Goraj Muhurat (Evening)</span>
+              </div>
+              <div className="invitation-detail-row">
+                <span className="detail-label">Panchang</span>
+                <span className="detail-value">Shaka Year 1948 • Margashirsha • Vadya 12</span>
+              </div>
+              <div className="invitation-detail-row">
+                <span className="detail-label">Warm Regards</span>
+                <span className="detail-value">The Patil Family (Limbayat, Surat &amp; Devgaon, Jalgaon)</span>
+              </div>
+            </div>
+
+            <div className="invitation-signoff">
+              <span>✦ With Warm Regards — The Patil Family ✦</span>
+            </div>
           </div>
         </div>
 
-        {/* Family Greeting */}
-        <div className="hosts-card">
-          <h3>With Best Compliments From</h3>
-          <p>The Verma &amp; Dikshit Families</p>
-          <div className="hosts-names">
-            <div className="host-column">
-              <h5>Verma Family</h5>
-              <span>Grandparents: Smt &amp; Shri S. P. Verma</span>
-              <span>Brothers, Sisters &amp; Extended Family</span>
+        {/* List of Family Members */}
+        <div className="family-directory-wrapper">
+          <div className="family-directory-header">
+            <span className="family-directory-kicker">Invitation From the Family</span>
+            <h3>Inviting Family Members</h3>
+          </div>
+
+          <div className="family-senior-banner">
+            <span className="senior-label">Senior Family Member</span>
+            <strong>Smt. Shantabai Ramsingh Patil</strong>
+          </div>
+
+          <div className="family-directory-grid">
+            {/* Family Members */}
+            <div className="family-side-card">
+              <div className="family-side-title-wrap">
+                <span className="family-side-tag">Patil Family</span>
+                <h4>Family Members</h4>
+              </div>
+
+              <div className="family-group">
+                <h5>Elders &amp; Inviters</h5>
+                <ul className="family-name-list">
+                  <li>Shri. Pratapsingh Ramsingh Patil</li>
+                  <li>Shri. Dayarsingh Ramsingh Patil</li>
+                  <li>
+                    Shri. Gyaneshwar (Nanabhau) Ramsingh Patil
+                    <span className="member-role-note">President – Rane Rajput Yuva Samaj Seva Trust, Surat.</span>
+                  </li>
+                  <li>Shri. Arjunsingh Pratapsingh Patil</li>
+                  <li>Shri. Yogesh Pratapsingh Patil</li>
+                  <li>Shri. Hitesh Gyaneshwar Patil</li>
+                  <li>Chiranjeev Pawansingh Arjunsingh Patil</li>
+                </ul>
+              </div>
             </div>
-            <div className="host-column">
-              <h5>Dikshit Family</h5>
-              <span>Grandparents: Smt &amp; Shri K. L. Dikshit</span>
-              <span>Brothers, Sisters &amp; Extended Family</span>
+
+            {/* Women of the Family */}
+            <div className="family-side-card">
+              <div className="family-side-title-wrap">
+                <span className="family-side-tag">Patil Family</span>
+                <h4>Women of the Family</h4>
+              </div>
+
+              <div className="family-group">
+                <h5>Matriarchs, Mothers &amp; Sisters</h5>
+                <ul className="family-name-list">
+                  <li>Smt. Pushpabai Pratapsingh Patil</li>
+                  <li>Smt. Rekhabai Dayarsingh Patil</li>
+                  <li>Smt. Ushabai Gyaneshwar Patil</li>
+                  <li>Smt. Rohini Arjunsingh Patil</li>
+                  <li>Smt. Shubhangi Yogesh Patil</li>
+                  <li>Smt. Vaishali Hitesh Patil</li>
+                  <li>Chiranjeev Vaibhav Hitesh Patil</li>
+                </ul>
+              </div>
             </div>
+          </div>
+
+          <div className="family-bal-manuhar">
+            <span className="bal-manuhar-label">✦ Bride&apos;s Family (Dhengekar Family — Jolwa, Surat) ✦</span>
+            <p className="bal-manuhar-names">
+              Shri. Mahadeorao Nathuji Dhengekar • Smt. Sharda &amp; Shri. Ravindra Mahadeorao Dhengekar
+            </p>
+            <span className="bal-manuhar-note">With warm regards &amp; blessings for Avinash (Jignesh) &amp; Palak (Shreya)</span>
           </div>
         </div>
       </section>

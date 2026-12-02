@@ -1046,6 +1046,15 @@ body {
   will-change: transform, opacity;
 }
 
+.couple-aka {
+  font-size: 0.52em;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cream-light);
+  opacity: 0.92;
+  letter-spacing: 0.02em;
+}
+
 .connector-amp {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(18px, 2.2vw, 24px);
@@ -1956,173 +1965,393 @@ body {
   border: 1px dashed var(--gold-dark);
 }
 
-/* Blessings Wall */
-.blessings-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 36px;
+/* Formal Invitation Sheet & Family Members Directory */
+.invitation-form-sheet {
+  background: linear-gradient(165deg, #FFFDF9 0%, #FFF7E6 100%);
+  border: 2px solid var(--gold-dark);
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 18px 45px rgba(74, 10, 38, 0.14);
+  max-width: 820px;
+  margin: 0 auto 44px;
 }
 
-@media (max-width: 820px) {
-  .blessings-section {
-    grid-template-columns: 1fr;
-  }
+.invitation-inner-border {
+  border: 1.5px solid rgba(201, 139, 56, 0.55);
+  border-radius: 14px;
+  padding: clamp(24px, 4vw, 44px) clamp(18px, 4vw, 42px);
+  text-align: center;
+  background: radial-gradient(circle at top center, rgba(229, 178, 110, 0.09) 0%, transparent 65%);
 }
 
-.blessings-form-card {
-  background: #FFF9EE;
-  border: 1.5px solid #EADBCE;
-  border-radius: 16px;
-  padding: 30px 26px;
-  box-shadow: 0 8px 25px rgba(74, 10, 38, 0.07);
+.invitation-shloka {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
 }
 
-.blessings-form-card h4 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 24px;
+.invitation-ganesha-icon {
+  width: 34px;
+  height: 34px;
+  filter: invert(12%) sepia(55%) saturate(3000%) hue-rotate(318deg) brightness(65%) contrast(100%);
+  opacity: 0.9;
+}
+
+.invitation-shloka span {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   color: var(--maroon);
-  margin-bottom: 6px;
 }
 
-.blessings-form-card p {
-  font-size: 15px;
+.invitation-intro,
+.invitation-request {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(16px, 2vw, 19px);
   font-style: italic;
-  color: #6C584C;
-  margin-bottom: 20px;
+  color: #5E4A42;
+  margin: 0 auto 18px;
+  max-width: 580px;
+  line-height: 1.5;
 }
 
-.blessings-list {
+.invitation-hosts-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  gap: 14px;
+  margin: 18px 0 22px;
+}
+
+.invitation-host-block {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-height: 480px;
-  overflow-y: auto;
-  padding-right: 6px;
-}
-
-.blessing-item {
-  background: #FFF9EE;
-  border: 1.5px solid #EADBCE;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 16px 18px;
+  background: rgba(74, 10, 38, 0.04);
+  border: 1px solid rgba(201, 139, 56, 0.35);
   border-radius: 12px;
-  padding: 16px 20px;
-  box-shadow: 0 4px 14px rgba(74, 10, 38, 0.05);
-  animation: fadeIn 0.4s ease;
 }
 
-.blessing-author {
+.host-subline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 15px;
+  color: #5E4A42;
+  line-height: 1.35;
+}
+
+.banner-aka {
+  font-size: 0.56em;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold-dark);
+}
+
+.countdown-panchang-note {
+  text-align: center;
+  margin-top: 22px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--maroon);
+  letter-spacing: 0.06em;
+}
+
+.family-senior-banner {
+  background: rgba(229, 178, 110, 0.12);
+  border: 1px solid rgba(229, 178, 110, 0.45);
+  border-radius: 14px;
+  padding: 14px 20px;
+  text-align: center;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.senior-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.family-senior-banner strong {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 16.5px;
+  font-size: clamp(18px, 2.5vw, 22px);
+  color: var(--cream-light);
+}
+
+.member-role-note {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  color: var(--gold-light);
+  opacity: 0.85;
+  margin-top: 2px;
+  letter-spacing: 0.03em;
+}
+
+.host-role-tag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.invitation-host-block strong {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(16px, 2vw, 19px);
   font-weight: 600;
   color: var(--maroon);
+}
+
+.invitation-host-amp {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 4px;
-}
-
-.blessing-date {
-  font-size: 12px;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
   font-style: italic;
-  color: #8D7768;
+  color: var(--gold-dark);
 }
 
-.blessing-text {
-  font-size: 15px;
+.invitation-couple-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 4px 0 24px;
+  padding: 10px 28px;
+  border-top: 1px solid rgba(201, 139, 56, 0.45);
+  border-bottom: 1px solid rgba(201, 139, 56, 0.45);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(28px, 4.5vw, 40px);
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.couple-banner-amp {
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
-  color: #4A3E3D;
-  line-height: 1.4;
+  font-weight: 500;
+  color: var(--gold-dark);
+  font-size: clamp(22px, 3.5vw, 30px);
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+.invitation-details-table {
+  max-width: 620px;
+  margin: 0 auto 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  background: #FFF;
+  border: 1px solid #EADBCE;
+  border-radius: 12px;
+  padding: 16px 20px;
 }
 
-.hosts-card {
+.invitation-detail-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(201, 139, 56, 0.3);
+}
+
+.invitation-detail-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.detail-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.detail-value {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--maroon);
+  line-height: 1.35;
+}
+
+.invitation-signoff {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  opacity: 0.85;
+}
+
+.family-directory-wrapper {
   background: var(--maroon);
   color: var(--cream-light);
   border: 2px solid var(--gold);
-  border-radius: 18px;
-  padding: 40px 30px;
-  text-align: center;
-  margin-top: 40px;
-  box-shadow: 0 15px 40px rgba(74, 10, 38, 0.25);
+  border-radius: 20px;
+  padding: clamp(28px, 4.5vw, 44px) clamp(18px, 4vw, 36px);
+  box-shadow: 0 18px 45px rgba(74, 10, 38, 0.25);
 }
 
-.hosts-card h3 {
+.family-directory-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.family-directory-kicker {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.family-directory-header h3 {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 28px;
+  font-size: clamp(24px, 3.5vw, 32px);
+  color: var(--cream-light);
+  margin: 0;
+}
+
+.family-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.family-side-card {
+  background: rgba(34, 4, 17, 0.55);
+  border: 1px solid rgba(229, 178, 110, 0.35);
+  border-radius: 16px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.family-side-title-wrap {
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(229, 178, 110, 0.25);
+}
+
+.family-side-tag {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+
+.family-side-title-wrap h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+  color: var(--gold);
+  margin: 0;
+}
+
+.family-group h5 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 8px;
+}
+
+.family-name-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.family-name-list li {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  color: var(--cream-light);
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 2px solid rgba(229, 178, 110, 0.6);
+  line-height: 1.35;
+}
+
+.family-bal-manuhar {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(229, 178, 110, 0.25);
+  text-align: center;
+}
+
+.bal-manuhar-label {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 8px;
 }
 
-.hosts-card p {
-  font-size: 18px;
-  font-style: italic;
-  margin-bottom: 16px;
-}
-
-.hosts-names {
-  display: flex;
-  justify-content: center;
-  gap: 40px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-.host-column h5 {
+.bal-manuhar-names {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 20px;
-  color: var(--gold);
-  margin-bottom: 6px;
+  font-size: clamp(18px, 2.5vw, 22px);
+  color: var(--cream-light);
+  margin: 0 0 4px;
 }
 
-.host-column span {
-  display: block;
+.bal-manuhar-note {
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: 16px;
   font-style: italic;
-  color: var(--cream-light);
-  line-height: 1.4;
+  color: var(--gold-light);
+  opacity: 0.9;
 }
 
-.blessing-form-input, .blessing-form-select {
-  width: 100%;
-  padding: 10px 14px;
-  margin-bottom: 14px;
-  border: 1.5px solid #D6C2AF;
-  border-radius: 8px;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 16px;
-  background: #FFF;
-  color: var(--maroon);
-  outline: none;
-  transition: border-color 0.2s ease;
-  box-sizing: border-box;
-}
+@media (max-width: 780px) {
+  .invitation-hosts-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
 
-.blessing-form-input:focus, .blessing-form-select:focus {
-  border-color: var(--maroon);
-}
+  .family-directory-grid {
+    grid-template-columns: 1fr;
+  }
 
-.blessing-btn-submit {
-  width: 100%;
-  padding: 12px;
-  background: var(--maroon);
-  color: var(--gold);
-  border: none;
-  border-radius: 8px;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.blessing-btn-submit:hover {
-  background: var(--maroon-light);
-  color: #FFF;
+  .invitation-detail-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
 }
 
 .toast-msg {

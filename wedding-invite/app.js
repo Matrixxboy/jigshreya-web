@@ -665,7 +665,7 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const targetDate = new Date('2027-01-02T19:30:00').getTime();
+  const targetDate = new Date('2027-01-04T19:15:00').getTime();
   const cdDays = document.getElementById('cdDays');
   const cdHours = document.getElementById('cdHours');
   const cdMinutes = document.getElementById('cdMinutes');
@@ -687,34 +687,8 @@ window.addEventListener('DOMContentLoaded', () => {
   const copyAddressBtn = document.getElementById('copyAddressBtn');
   if (copyAddressBtn) {
     copyAddressBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('The Grand Heritage Palace, 123 Royal Palms Avenue, Jaipur, Rajasthan 302001');
+      navigator.clipboard.writeText('Limbayat, Surat, Gujarat (Bride Residence: Jolwa, Surat)');
       showToast('Address copied to clipboard!');
-    });
-  }
-
-  const blessingForm = document.getElementById('blessingForm');
-  const blessingsList = document.getElementById('blessingsList');
-  if (blessingForm && blessingsList) {
-    blessingForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const author = document.getElementById('blessingAuthor').value.trim();
-      const msg = document.getElementById('blessingMessage').value.trim();
-      if (author && msg) {
-        const item = document.createElement('div');
-        item.className = 'blessing-item';
-        item.innerHTML = `
-          <div class="blessing-author">
-            <span>${author}</span>
-            <span class="blessing-date">Just now</span>
-          </div>
-          <div class="blessing-text">"${msg}"</div>
-        `;
-        blessingsList.prepend(item);
-        document.getElementById('blessingAuthor').value = '';
-        document.getElementById('blessingMessage').value = '';
-        triggerFlowerShower();
-        showToast('Thank you for your blessings!');
-      }
     });
   }
 
