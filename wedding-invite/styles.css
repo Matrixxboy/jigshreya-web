@@ -1959,6 +1959,21 @@ body {
   border: 1px dashed var(--gold-dark);
 }
 
+.venue-map-embed {
+  width: 100%;
+  margin: 14px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(201, 139, 56, 0.45);
+  box-shadow: 0 8px 24px rgba(74, 10, 38, 0.12);
+}
+
+.venue-map-embed iframe {
+  width: 100%;
+  height: clamp(240px, 32vw, 320px);
+  display: block;
+}
+
 /* Formal Invitation Sheet & Family Members Directory */
 .invitation-form-sheet {
   background: linear-gradient(165deg, #FFFDF9 0%, #FFF7E6 100%);

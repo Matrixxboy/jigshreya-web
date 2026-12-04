@@ -3,14 +3,59 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 interface RomanticPhoto {
   id: string
   src: string
+  bgSrc: string
   title: string
   subtitle: string
   desc: string
 }
+
+const ROMANTIC_PHOTOS: RomanticPhoto[] = [
+  {
+    id: '1',
+    src: '/images/1.webp',
+    bgSrc: '/images/1-blur.webp',
+    title: 'A Walk to Remember',
+    subtitle: 'Some Moments Feel Like a Dream',
+    desc: 'Wandering through beautiful streets, sharing smiles, little conversations, and the kind of moments that make everything feel special.'
+  },
+  {
+    id: '2',
+    src: '/images/2.webp',
+    bgSrc: '/images/2-blur.webp',
+    title: 'Under the Golden Sky',
+    subtitle: 'A Little Sunshine, A Lot of Happiness',
+    desc: 'With the warmth of the evening sun and a beautiful view, even the simplest moments become memories worth keeping.'
+  },
+  {
+    id: '3',
+    src: '/images/3.webp',
+    bgSrc: '/images/3-blur.webp',
+    title: 'A Moment Close to Heart',
+    subtitle: 'Where Words Are Never Needed',
+    desc: 'A beautiful moment surrounded by nature, gentle smiles, and the comfort of simply being together.'
+  },
+  {
+    id: '4',
+    src: '/images/4.webp',
+    bgSrc: '/images/4-blur.webp',
+    title: 'Happiness in Every Frame',
+    subtitle: 'A Celebration of Little Things',
+    desc: 'Among flowers, music, and cheerful faces, every laugh becomes a memory and every moment brings a little more joy.'
+  },
+  {
+    id: '5',
+    src: '/images/5.webp',
+    bgSrc: '/images/5-blur.webp',
+    title: 'Love by the Lakeside',
+    subtitle: 'Beautiful Views, Beautiful Company',
+    desc: 'A peaceful evening by the water, sharing quiet smiles and enjoying the beauty of a moment that feels truly special.'
+  }
+]
 
 interface Song {
   id: string
@@ -71,48 +116,13 @@ export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null)
   const [activePhoto, setActivePhoto] = useState<RomanticPhoto | null>(null)
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0)
+  const activeGalleryIdxRef = useRef(0)
 
-  const romanticPhotos: RomanticPhoto[] = [
-    {
-      id: '1',
-      src: '/images/1.png',
-      title: 'A Walk to Remember',
-      subtitle: 'Some Moments Feel Like a Dream',
-      desc: 'Wandering through beautiful streets, sharing smiles, little conversations, and the kind of moments that make everything feel special.'
-    },
-    {
-      id: '2',
-      src: '/images/2.png',
-      title: 'Under the Golden Sky',
-      subtitle: 'A Little Sunshine, A Lot of Happiness',
-      desc: 'With the warmth of the evening sun and a beautiful view, even the simplest moments become memories worth keeping.'
-    },
-    {
-      id: '3',
-      src: '/images/3.png',
-      title: 'A Moment Close to Heart',
-      subtitle: 'Where Words Are Never Needed',
-      desc: 'A beautiful moment surrounded by nature, gentle smiles, and the comfort of simply being together.'
-    },
-    {
-      id: '4',
-      src: '/images/4.png',
-      title: 'Happiness in Every Frame',
-      subtitle: 'A Celebration of Little Things',
-      desc: 'Among flowers, music, and cheerful faces, every laugh becomes a memory and every moment brings a little more joy.'
-    },
-    {
-      id: '5',
-      src: '/images/5.png',
-      title: 'Love by the Lakeside',
-      subtitle: 'Beautiful Views, Beautiful Company',
-      desc: 'A peaceful evening by the water, sharing quiet smiles and enjoying the beauty of a moment that feels truly special.'
-    }
-  ]
+  const romanticPhotos = ROMANTIC_PHOTOS
 
   const triggerFlowerShowerRef = useRef<(() => void) | null>(null)
 
-  const weddingTargetDate = useMemo(() => new Date('2027-01-04T19:15:00'), [])
+  const weddingTargetDate = useMemo(() => new Date('2027-01-04T19:30:00'), [])
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -299,10 +309,53 @@ export default function App() {
     }
   }, [currentSongIndex])
 
+  const heroVisibleRef = useRef(true)
+
   useEffect(() => {
     const video = document.querySelector('.hero-bg-video') as HTMLVideoElement | null
+    const heroTrack = document.getElementById('invitation')
     if (video) {
       video.play().catch(() => { })
+    }
+
+    const preloaded: HTMLImageElement[] = []
+    ROMANTIC_PHOTOS.forEach((photo) => {
+      const fg = new Image()
+      fg.src = photo.src
+      if (typeof fg.decode === 'function') {
+        fg.decode().catch(() => { })
+      }
+      const bg = new Image()
+      bg.src = photo.bgSrc
+      if (typeof bg.decode === 'function') {
+        bg.decode().catch(() => { })
+      }
+      preloaded.push(fg, bg)
+    })
+
+    let observer: IntersectionObserver | null = null
+    if (heroTrack && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            heroVisibleRef.current = entry.isIntersecting
+            if (video) {
+              if (entry.isIntersecting) {
+                video.play().catch(() => { })
+              } else {
+                video.pause()
+              }
+            }
+          })
+        },
+        { threshold: 0.01 }
+      )
+      observer.observe(heroTrack)
+    }
+
+    return () => {
+      if (observer) observer.disconnect()
+      preloaded.length = 0
     }
   }, [])
 
@@ -354,7 +407,7 @@ export default function App() {
           trigger: '.scroll-track',
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 1.2,
+          scrub: 0.6,
           onUpdate: (self) => {
             currentScrollVelocity = self.getVelocity() / 300
             if (progressBarRef.current) {
@@ -402,26 +455,22 @@ export default function App() {
 
       let tiltAnimId: number
       const updateParallaxTilt = () => {
-        mouseX += (targetTiltX - mouseX) * 0.08
-        mouseY += (targetTiltY - mouseY) * 0.08
+        if (heroVisibleRef.current && (Math.abs(targetTiltX - mouseX) > 0.001 || Math.abs(targetTiltY - mouseY) > 0.001)) {
+          mouseX += (targetTiltX - mouseX) * 0.08
+          mouseY += (targetTiltY - mouseY) * 0.08
 
-        gsap.set(['#lanternLeft', '#lanternRight'], {
-          xPercent: mouseX * 1.4,
-          yPercent: mouseY * 1.4,
-          overwrite: 'auto'
-        })
+          gsap.set(['#lanternLeft', '#lanternRight'], {
+            xPercent: mouseX * 1.4,
+            yPercent: mouseY * 1.4,
+            overwrite: 'auto'
+          })
 
-        gsap.set(['#lanternLeft', '#lanternRight'], {
-          xPercent: mouseX * 1.4,
-          yPercent: mouseY * 1.4,
-          overwrite: 'auto'
-        })
-
-        gsap.set('#mandalaWrapper', {
-          xPercent: mouseX * 0.6,
-          yPercent: mouseY * 0.6,
-          overwrite: 'auto'
-        })
+          gsap.set('#mandalaWrapper', {
+            xPercent: mouseX * 0.6,
+            yPercent: mouseY * 0.6,
+            overwrite: 'auto'
+          })
+        }
 
         tiltAnimId = requestAnimationFrame(updateParallaxTilt)
       }
@@ -474,39 +523,41 @@ export default function App() {
           }
 
           const renderPetals = () => {
-            const w = window.innerWidth
-            const h = window.innerHeight
+            if (heroVisibleRef.current && !document.hidden) {
+              const w = window.innerWidth
+              const h = window.innerHeight
 
-            c.clearRect(0, 0, w, h)
+              c.clearRect(0, 0, w, h)
 
-            const boost = Math.min(1.2, Math.abs(currentScrollVelocity) * 0.25)
-            currentScrollVelocity *= 0.95
+              const boost = Math.min(1.2, Math.abs(currentScrollVelocity) * 0.25)
+              currentScrollVelocity *= 0.95
 
-            petals.forEach((p) => {
-              p.swayPhase += p.swaySpeed
-              const swayX = Math.sin(p.swayPhase) * 0.45
+              petals.forEach((p) => {
+                p.swayPhase += p.swaySpeed
+                const swayX = Math.sin(p.swayPhase) * 0.45
 
-              p.x += p.vx + swayX
-              p.y += p.vy + boost
-              p.rotation += p.vRot
+                p.x += p.vx + swayX
+                p.y += p.vy + boost
+                p.rotation += p.vRot
 
-              if (p.y > h + 30) {
-                p.y = -30
-                p.x = Math.random() * w
-              }
-              if (p.x < -30) p.x = w + 20
-              if (p.x > w + 30) p.x = -20
+                if (p.y > h + 30) {
+                  p.y = -30
+                  p.x = Math.random() * w
+                }
+                if (p.x < -30) p.x = w + 20
+                if (p.x > w + 30) p.x = -20
 
-              c.save()
-              c.translate(p.x, p.y)
-              c.rotate((p.rotation * Math.PI) / 180)
-              c.globalAlpha = p.opacity
+                c.save()
+                c.translate(p.x, p.y)
+                c.rotate((p.rotation * Math.PI) / 180)
+                c.globalAlpha = p.opacity
 
-              if (p.img.complete && p.img.naturalWidth > 0) {
-                c.drawImage(p.img, -p.size / 2, -p.size / 2, p.size, p.size)
-              }
-              c.restore()
-            })
+                if (p.img.complete && p.img.naturalWidth > 0) {
+                  c.drawImage(p.img, -p.size / 2, -p.size / 2, p.size, p.size)
+                }
+                c.restore()
+              })
+            }
 
             petalAnimId = requestAnimationFrame(renderPetals)
           }
@@ -520,9 +571,12 @@ export default function App() {
         start: 'top top',
         end: 'bottom bottom',
         onUpdate: (self) => {
-          const count = 5
+          const count = ROMANTIC_PHOTOS.length
           const idx = Math.min(Math.floor(self.progress * count), count - 1)
-          setActiveGalleryIndex(idx)
+          if (idx !== activeGalleryIdxRef.current) {
+            activeGalleryIdxRef.current = idx
+            setActiveGalleryIndex(idx)
+          }
         }
       })
 
@@ -536,12 +590,25 @@ export default function App() {
     return () => ctx.revert()
   }, [])
 
+  const scrollToGallerySlide = (targetIdx: number) => {
+    const track = document.getElementById('moments')
+    if (!track) return
+    const clamped = Math.max(0, Math.min(ROMANTIC_PHOTOS.length - 1, targetIdx))
+    const trackTop = track.offsetTop
+    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight)
+    const targetProgress = (clamped + 0.15) / ROMANTIC_PHOTOS.length
+    window.scrollTo({
+      top: trackTop + scrollable * targetProgress,
+      behavior: 'smooth'
+    })
+  }
+
   const copyAddress = () => {
-    navigator.clipboard.writeText('Limbayat, Surat, Gujarat (Bride Residence: Jolwa, Surat)')
+    navigator.clipboard.writeText('Greenland Resort, Palsana-Baleshwar Rd, next to Sanskar Vidhya Sankul, Kadodara, Baleshwar, Gujarat 394317')
     showToast('Address copied to clipboard!')
   }
 
-  const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Wedding of Avinash (Jignesh) & Palak (Shreya)')}&dates=20270104T134500Z/20270104T171500Z&details=${encodeURIComponent('Auspicious Shubh Vivah (Goraj Muhurat) of Avinash (Jignesh), son of Smt. Ushabai & Shri. Gyaneshwar Ramsingh Patil, and Palak (Shreya), daughter of Smt. Sharda & Shri. Ravindra Mahadeorao Dhengekar. Shaka Year 1948, Margashirsha Vadya 12.')}&location=${encodeURIComponent('Limbayat, Surat, Gujarat')}`
+  const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Wedding of Avinash (Jignesh) & Palak (Shreya)')}&dates=20270104T134500Z/20270104T171500Z&details=${encodeURIComponent('Auspicious Shubh Vivah (Goraj Muhurat) of Avinash (Jignesh), son of Smt. Ushabai & Shri. Gyaneshwar Ramsingh Patil, and Palak (Shreya), daughter of Smt. Sharda & Shri. Ravindra Mahadeorao Dhengekar.')}&location=${encodeURIComponent('Greenland Resort, Palsana-Baleshwar Rd, next to Sanskar Vidhya Sankul, Kadodara, Baleshwar, Gujarat 394317')}`
 
   return (
     <>
@@ -877,10 +944,6 @@ export default function App() {
                   <img src="/assets/filigree-divider.svg" alt="" />
                 </div>
 
-                <div className="typo-block event-lead" id="eventLead">
-                  <span>Shubh Vivah • Shaka Year 1948, Margashirsha Vadya 12</span>
-                </div>
-
                 <div className="typo-block date-time" id="dateTime">
                   <strong className="date-text">Monday, 4 January 2027</strong>
                   <span className="time-text">7:15 PM (Goraj Muhurat)</span>
@@ -888,8 +951,8 @@ export default function App() {
 
                 <div className="typo-block venue" id="venue">
                   <span className="at-word">at</span>
-                  <span>Limbayat, Surat</span>
-                  <span>Native: Devgaon, Taluka Chopda, Dist. Jalgaon</span>
+                  <span>Greenland Resort</span>
+                  <span>Palsana-Baleshwar Rd, Kadodara, Baleshwar, Gujarat 394317</span>
                 </div>
 
                 <div className="hero-action-buttons" id="heroActionButtons">
@@ -935,7 +998,7 @@ export default function App() {
           ========================================================= */}
       <div className="sticky-gallery-track" id="moments">
         <div className="sticky-gallery-viewport">
-          {/* Full-Screen Blurred Background (Active Photo stretched to 100vw x 100vh) */}
+          {/* Full-Screen Pre-Blurred Background (Active Photo stretched to 100vw x 100vh) */}
           <div className="sticky-gallery-bg-layer">
             {romanticPhotos.map((photo, index) => (
               <div
@@ -943,10 +1006,11 @@ export default function App() {
                 className={`sticky-gallery-bg-slide ${index === activeGalleryIndex ? 'active' : ''}`}
               >
                 <img
-                  src={photo.src}
+                  src={photo.bgSrc}
                   alt=""
                   className="sticky-gallery-bg-img"
                   loading="eager"
+                  decoding="async"
                 />
               </div>
             ))}
@@ -958,8 +1022,11 @@ export default function App() {
             <span className="sticky-gallery-tag">Moments of Forever</span>
             <div className="sticky-gallery-indicators">
               {romanticPhotos.map((_, idx) => (
-                <span
+                <button
                   key={idx}
+                  type="button"
+                  onClick={() => scrollToGallerySlide(idx)}
+                  aria-label={`View photo ${idx + 1}`}
                   className={`sticky-gallery-pip ${idx === activeGalleryIndex ? 'active' : ''}`}
                 />
               ))}
@@ -981,6 +1048,7 @@ export default function App() {
                     alt={photo.title}
                     className="floating-foreground-img"
                     loading="eager"
+                    decoding="async"
                   />
                 </div>
 
@@ -1023,9 +1091,6 @@ export default function App() {
             <span className="countdown-label">Seconds</span>
           </div>
         </div>
-        <p className="countdown-panchang-note">
-          Shaka Year 1948 • Margashirsha • Vadya 12
-        </p>
       </section>
 
       {/* =========================================================
@@ -1039,89 +1104,76 @@ export default function App() {
         </div>
 
         <div className="events-grid">
-          {/* Haldi */}
-          <div className="event-card">
-            <div className="event-icon-circle">
-              <img src="/assets/haldi.svg" alt="Haldi" />
-            </div>
-            <h3 className="event-name">Haldi Rasam</h3>
-            <div className="event-datetime">4 January 2027 (Monday)</div>
-            <div className="event-time">Time : 10:00 AM</div>
-            <p className="event-desc">
-              Drenched in fragrant turmeric paste, golden marigold petals, and blessings of prosperity and radiance.
-            </p>
-            <div className="event-meta">
-              <span>Limbayat, Surat</span>
-              <span className="event-attire">Yellow &amp; Marigold</span>
-            </div>
-          </div>
-
-          {/* Mehendi & Sangeet */}
           <div className="event-card">
             <div className="event-icon-circle">
               <img src="/assets/music.svg" alt="Mehendi & Sangeet" />
             </div>
             <h3 className="event-name">Mehendi &amp; Sangeet</h3>
-            <div className="event-datetime">3 January 2027 (Sunday)</div>
-            <div className="event-time">Time : 6:30 PM</div>
+            <div className="event-datetime">2 January 2027 (Saturday)</div>
+            <div className="event-time">Time : 7:00 PM</div>
             <p className="event-desc">
               Intricate henna art, scintillating musical performances, dholak beats, and lively dancing under the stars.
             </p>
-            <div className="event-meta">
-              <span>Limbayat, Surat</span>
-              <span className="event-attire">Indo-Western Glam</span>
-            </div>
           </div>
 
-          {/* Baraat & Milni */}
+          <div className="event-card">
+            <div className="event-icon-circle">
+              <img src="/assets/haldi.svg" alt="Haldi" />
+            </div>
+            <h3 className="event-name">Haldi Rasam</h3>
+            <div className="event-datetime">3 January 2027 (Sunday)</div>
+            <div className="event-time">Time : 5:30 PM</div>
+            <p className="event-desc">
+              Drenched in fragrant turmeric paste, golden marigold petals, and blessings of prosperity and radiance.
+            </p>
+          </div>
+
+          <div className="event-card">
+            <div className="event-icon-circle">
+              <img src="/assets/kalash.svg" alt="Baraat" />
+            </div>
+            <h3 className="event-name">Vedic Vivah</h3>
+            <div className="event-datetime">4 January 2027 (Monday)</div>
+            <div className="event-time">Time : 9:00 AM</div>
+            <p className="event-desc">
+              A sacred union of two souls, blessed with Vedic traditions and timeless rituals.
+            </p>
+          </div>
+
           <div className="event-card">
             <div className="event-icon-circle">
               <img src="/assets/kalash.svg" alt="Baraat" />
             </div>
             <h3 className="event-name">Baraat &amp; Swagat</h3>
             <div className="event-datetime">4 January 2027 (Monday)</div>
-            <div className="event-time">Time : 5:30 PM</div>
+            <div className="event-time">Time : 7:30 PM</div>
             <p className="event-desc">
               The grand groom procession with joyous dhol rhythms, followed by the auspicious Milni garland greeting.
             </p>
-            <div className="event-meta">
-              <span>Surat Wedding Venue</span>
-              <span className="event-attire">Traditional Ethnic</span>
-            </div>
           </div>
 
-          {/* Pheras / Varmala */}
-          <div className="event-card">
-            <div className="event-icon-circle">
-              <img src="/assets/pheras.svg" alt="Pheras" />
-            </div>
-            <h3 className="event-name">Shubh Vivah (Goraj Muhurat)</h3>
-            <div className="event-datetime">4 January 2027 (Monday)</div>
-            <div className="event-time">Time : 7:15 PM</div>
-            <p className="event-desc">
-              Sacred Seven Vows on Shaka Year 1948, Margashirsha Vadya 12 during the auspicious Goraj Muhurat.
-            </p>
-            <div className="event-meta">
-              <span>Wedding Mandap, Surat</span>
-              <span className="event-attire">Royal Traditional</span>
-            </div>
-          </div>
-
-          {/* Dinner & Reception */}
           <div className="event-card">
             <div className="event-icon-circle">
               <img src="/assets/rings.svg" alt="Reception" />
             </div>
             <h3 className="event-name">Reception &amp; Dinner</h3>
             <div className="event-datetime">4 January 2027 (Monday)</div>
-            <div className="event-time">Time : 8:30 PM onwards</div>
+            <div className="event-time">Time : 8:00 PM onwards</div>
             <p className="event-desc">
               A warm royal feast to honor Avinash (Jignesh) &amp; Palak (Shreya), surrounded by heartfelt blessings.
             </p>
-            <div className="event-meta">
-              <span>Surat Banquet</span>
-              <span className="event-attire">Formal Elegance</span>
+          </div>
+
+          <div className="event-card">
+            <div className="event-icon-circle">
+              <img src="/assets/pheras.svg" alt="Pheras" />
             </div>
+            <h3 className="event-name">Varmala</h3>
+            <div className="event-datetime">4 January 2027 (Monday)</div>
+            <div className="event-time">Time : 9:00 PM</div>
+            <p className="event-desc">
+              A garland of love exchanged between the bride and groom, symbolizing their acceptance of each other as husband and wife.
+            </p>
           </div>
         </div>
       </section>
@@ -1162,7 +1214,7 @@ export default function App() {
             <div className="story-content">
               <h4>Two Families, One Celebration</h4>
               <p>
-                On Monday, 4 January 2027 (Shaka Year 1948, Margashirsha Vadya 12) at 7:15 PM Goraj Muhurat, the Patil &amp; Dhengekar families unite to bless Avinash &amp; Palak&apos;s lifelong journey together.
+                On Monday, 4 January 2027 at 7:15 PM , the Patil &amp; Dhengekar families unite to bless Avinash &amp; Palak&apos;s lifelong journey together.
               </p>
             </div>
           </div>
@@ -1175,22 +1227,21 @@ export default function App() {
       <section className="section-wrapper" id="venue">
         <div className="section-header">
           <span className="section-subtitle">Join Us At</span>
-          <h2 className="section-title">Residences &amp; Venue</h2>
+          <h2 className="section-title">Venue &amp; Directions</h2>
           <img src="/assets/filigree-divider.svg" alt="" className="section-divider" />
         </div>
 
         <div className="venue-container">
           <div className="venue-card">
-            <h3>Limbayat, Surat</h3>
+            <h3>Greenland Resort</h3>
             <div className="venue-address">
-              Groom&apos;s Present Residence: Limbayat, Surat<br />
-              Native Residence: Devgaon, Taluka Chopda, District Jalgaon<br />
-              Bride&apos;s Residence: Jolwa, Surat
+              Palsana-Baleshwar Rd, next to Sanskar Vidhya Sankul,<br />
+              Kadodara, Baleshwar, Gujarat 394317
             </div>
             <div className="venue-actions">
               <a
                 className="btn-primary"
-                href="https://maps.google.com/?q=Limbayat,Surat,Gujarat"
+                href="https://www.google.com/maps/search/?api=1&query=21.121540767794414,72.97362951111451"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -1203,14 +1254,21 @@ export default function App() {
           </div>
 
           <div className="venue-map-preview">
-            <h4>Ceremony &amp; Family Locations</h4>
-            <div className="map-placeholder">
-              <span style={{ fontSize: '32px' }}>🏰</span>
-              <strong>Surat, Gujarat</strong>
-              <small>Limbayat (Patil Family) • Jolwa (Dhengekar Family)</small>
+            <h4>Greenland Resort — Live Map</h4>
+            <div className="venue-map-embed">
+              <iframe
+                title="Greenland Resort Location Map"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.774846505783!2d72.97362951111451!3d21.121540767794414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be05bfc692f6727%3A0xdef995d0a59109bd!2sGreenland%20Resort!5e0!3m2!1sen!2sin!4v1796366148810!5m2!1sen!2sin"
+                width="600"
+                height="450"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
             </div>
             <p style={{ fontSize: '14.5px', fontStyle: 'italic', color: '#6C584C' }}>
-              Native Place: Devgaon, Taluka Chopda, District Jalgaon
+              Palsana-Baleshwar Rd, next to Sanskar Vidhya Sankul, Kadodara, Gujarat
             </p>
           </div>
         </div>
@@ -1269,19 +1327,15 @@ export default function App() {
             <div className="invitation-details-table">
               <div className="invitation-detail-row">
                 <span className="detail-label">Shubh Vivah</span>
-                <span className="detail-value">Monday, 4 January 2027 (04/01/2027)</span>
+                <span className="detail-value">Monday, 4 January 2027</span>
               </div>
               <div className="invitation-detail-row">
-                <span className="detail-label">Muhurat</span>
-                <span className="detail-value">7:15 PM • Goraj Muhurat (Evening)</span>
-              </div>
-              <div className="invitation-detail-row">
-                <span className="detail-label">Panchang</span>
-                <span className="detail-value">Shaka Year 1948 • Margashirsha • Vadya 12</span>
+                <span className="detail-label">Venue</span>
+                <span className="detail-value">Greenland Resort, Palsana-Baleshwar Rd, next to Sanskar Vidhya Sankul, Kadodara, Baleshwar, Gujarat 394317</span>
               </div>
               <div className="invitation-detail-row">
                 <span className="detail-label">Warm Regards</span>
-                <span className="detail-value">The Patil Family (Limbayat, Surat &amp; Devgaon, Jalgaon)</span>
+                <span className="detail-value">The Patil Family </span>
               </div>
             </div>
 
@@ -1324,6 +1378,7 @@ export default function App() {
                   <li>Shri. Yogesh Pratapsingh Patil</li>
                   <li>Shri. Hitesh Gyaneshwar Patil</li>
                   <li>Chiranjeev Pawansingh Arjunsingh Patil</li>
+                  <li>Chiranjeev Vaibhav Hitesh Patil</li>
                 </ul>
               </div>
             </div>
@@ -1344,7 +1399,6 @@ export default function App() {
                   <li>Smt. Rohini Arjunsingh Patil</li>
                   <li>Smt. Shubhangi Yogesh Patil</li>
                   <li>Smt. Vaishali Hitesh Patil</li>
-                  <li>Chiranjeev Vaibhav Hitesh Patil</li>
                 </ul>
               </div>
             </div>

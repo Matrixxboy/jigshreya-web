@@ -687,7 +687,7 @@ window.addEventListener('DOMContentLoaded', () => {
   const copyAddressBtn = document.getElementById('copyAddressBtn');
   if (copyAddressBtn) {
     copyAddressBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('Limbayat, Surat, Gujarat (Bride Residence: Jolwa, Surat)');
+      navigator.clipboard.writeText('Greenland Resort, Palsana-Baleshwar Rd, next to Sanskar Vidhya Sankul, Kadodara, Baleshwar, Gujarat 394317');
       showToast('Address copied to clipboard!');
     });
   }
