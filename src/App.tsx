@@ -906,15 +906,15 @@ export default function App() {
               </div>
             </div>
 
-            {/* Polished Pandal Interior with Consistent Fixed Pixel-Based Top Padding */}
+            {/* Polished Pandal Interior with Responsive Arch-Bound Typography */}
             <div className="layer layer-typography" id="layerTypography">
               <div className="typography-container">
-                <div className="typo-block ganesha-invocation pt-20" id="ganeshaInvocation">
+                <div className="typo-block ganesha-invocation" id="ganeshaInvocation">
                   <img src="/assets/ganesha.svg" alt="Lord Ganesha" className="ganesha-icon" />
                   <span className="ganesha-shloka">|| Shree Ganeshay Namah ||</span>
                 </div>
 
-                <div className="typo-block parents-bride text-lg" id="parentsBride">
+                <div className="typo-block parents-bride" id="parentsBride">
                   <span>Smt. Ushabai</span>
                   <span>&amp; Shri. Gyaneshwar Ramsingh Patil</span>
                 </div>

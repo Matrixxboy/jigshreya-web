@@ -893,7 +893,7 @@ body {
   position: absolute;
   bottom: 0;
   width: min(580px, 92vw);
-  height: min(92vh, 92dvh, 890px);
+  height: min(90vh, 90dvh, 960px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -917,7 +917,7 @@ body {
 
 .mandala-wrapper {
   position: absolute;
-  top: 42%;
+  top: 52%;
   left: 50%;
   width: min(440px, 78vw);
   height: min(440px, 78vw);
@@ -939,7 +939,7 @@ body {
   display: block;
 }
 
-/* Consistent Fixed Pixel-Based Spacing & Pandal Interior Typography */
+/* Arch-Bound Typography Container (Always matches .arch-wrapper bottom & height) */
 .layer-typography {
   z-index: 4;
   display: flex;
@@ -949,15 +949,15 @@ body {
 
 .typography-container {
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: min(480px, 88vw);
-  height: 100%;
-  padding-top: clamp(65px, 9.5vh, 90px);
-  padding-bottom: clamp(32px, 5vh, 48px);
-  padding-left: clamp(16px, 4vw, 26px);
-  padding-right: clamp(16px, 4vw, 26px);
+  width: min(480px, 84vw);
+  height: min(90vh, 90dvh, 960px);
+  padding-top: clamp(72px, 12%, 118px);
+  padding-bottom: clamp(24px, 4.5%, 44px);
+  padding-left: clamp(16px, 4vw, 28px);
+  padding-right: clamp(16px, 4vw, 28px);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -2417,6 +2417,78 @@ body {
   color: #2E0416 !important;
 }
 
+@media (min-width: 769px) and (max-width: 1180px) {
+  .top-nav {
+    gap: 14px;
+    padding: 7px 18px;
+  }
+
+  .nav-link {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .lantern-left {
+    left: clamp(14px, 3.5vw, 56px);
+    width: clamp(68px, 9vw, 98px);
+  }
+
+  .lantern-right {
+    right: clamp(14px, 3.5vw, 56px);
+    width: clamp(72px, 9.5vw, 104px);
+  }
+
+  .arch-wrapper {
+    width: min(640px, 84vw);
+    height: min(88vh, 88dvh, 1040px);
+  }
+
+  .typography-container {
+    width: min(520px, 74vw);
+    height: min(88vh, 88dvh, 1040px);
+    padding-top: clamp(76px, 13%, 130px);
+    padding-bottom: clamp(26px, 4.5%, 48px);
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .couple-name {
+    font-size: clamp(32px, 4.8vw, 44px);
+  }
+}
+
+@media (max-height: 820px) and (min-width: 769px) {
+  .arch-wrapper {
+    height: min(88vh, 88dvh);
+    width: min(560px, 80vw);
+  }
+
+  .typography-container {
+    height: min(88vh, 88dvh);
+    width: min(460px, 70vw);
+    padding-top: clamp(54px, 11%, 78px);
+    padding-bottom: clamp(16px, 3%, 26px);
+  }
+
+  .ganesha-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .couple-name {
+    font-size: clamp(28px, 3.8vw, 38px);
+  }
+
+  .connector-amp {
+    font-size: clamp(16px, 2vw, 20px);
+  }
+
+  .hero-cta-btn {
+    padding: 9px 24px;
+    font-size: 12.5px;
+  }
+}
+
 @media (max-width: 768px) {
   .top-nav { display: none; }
 
@@ -2435,16 +2507,17 @@ body {
   }
 
   .arch-wrapper {
-    width: min(460px, 93vw);
-    height: min(92vh, 92dvh);
+    width: min(480px, 92vw);
+    height: min(91vh, 91dvh, 920px);
   }
 
   .typography-container {
-    width: 89vw;
-    padding-top: clamp(55px, 8.5vh, 75px);
-    padding-bottom: clamp(26px, 4vh, 38px);
-    padding-left: 12px;
-    padding-right: 12px;
+    width: min(420px, 84vw);
+    height: min(91vh, 91dvh, 920px);
+    padding-top: clamp(68px, 12.5%, 105px);
+    padding-bottom: clamp(24px, 4%, 38px);
+    padding-left: 14px;
+    padding-right: 14px;
     justify-content: space-between;
   }
 
@@ -2538,9 +2611,11 @@ body {
   }
 
   .typography-container {
-    width: 88vw;
-    padding-top: clamp(48px, 7.5vh, 65px);
-    padding-bottom: clamp(22px, 3.5vh, 32px);
+    width: 86vw;
+    height: 91vh;
+    height: 91dvh;
+    padding-top: clamp(58px, 11.5%, 84px);
+    padding-bottom: clamp(20px, 3.5%, 30px);
     justify-content: space-between;
   }
 
