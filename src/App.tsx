@@ -1351,10 +1351,13 @@ export default function App() {
             <span className="family-directory-kicker">Invitation From the Family</span>
             <h3>Inviting Family Members</h3>
           </div>
-
+          <div className="family-bal-manuhar pb-6">
+            <span className="bal-manuhar-label">✦ Groom&apos;s Family ✦</span>
+            <span className="bal-manuhar-note">With warm regards &amp; blessings for Avinash (Jignesh) &amp; Palak (Shreya)</span>
+          </div>
           <div className="family-senior-banner">
             <span className="senior-label">Senior Family Member</span>
-            <strong>Smt. Shantabai Ramsingh Patil</strong>
+            <strong>Shantabai Ramsingh Patil</strong>
           </div>
 
           <div className="family-directory-grid">
@@ -1369,7 +1372,7 @@ export default function App() {
                 <h5>Elders &amp; Inviters</h5>
                 <ul className="family-name-list">
                   <li>Shri. Pratapsingh Ramsingh Patil</li>
-                  <li>Shri. Dayarsingh Ramsingh Patil</li>
+                  <li>Shri. Darasingh Ramsingh Patil</li>
                   <li>
                     Shri. Gyaneshwar (Nanabhau) Ramsingh Patil
                     <span className="member-role-note">President – Rane Rajput Yuva Samaj Seva Trust, Surat.</span>
@@ -1404,12 +1407,49 @@ export default function App() {
             </div>
           </div>
 
-          <div className="family-bal-manuhar">
-            <span className="bal-manuhar-label">✦ Bride&apos;s Family (Dhengekar Family — Jolwa, Surat) ✦</span>
-            <p className="bal-manuhar-names">
-              Shri. Mahadeorao Nathuji Dhengekar • Smt. Sharda &amp; Shri. Ravindra Mahadeorao Dhengekar
-            </p>
+          <div className="family-bal-manuhar pb-6">
+            <span className="bal-manuhar-label">✦ Bride&apos;s Family ✦</span>
             <span className="bal-manuhar-note">With warm regards &amp; blessings for Avinash (Jignesh) &amp; Palak (Shreya)</span>
+          </div>
+          <div className="family-senior-banner">
+            <span className="senior-label">Senior Family Member</span>
+            <strong>Shri Mahadeorao Nathuji Dhengekar &amp; Smt. Kantabai Mahadeorao Dhengekar</strong>
+          </div>
+          <div className="family-directory-grid">
+            {/* Family Members */}
+            <div className="family-side-card">
+              <div className="family-side-title-wrap">
+                <span className="family-side-tag">Dhengekar Family</span>
+                <h4>Family Members</h4>
+              </div>
+
+              <div className="family-group">
+                <h5>Elders &amp; Inviters</h5>
+                <ul className="family-name-list">
+                  <li>Shri Ravindra Mahadeorao Dhengekar</li>
+                  <li>Shri Sanjay Mahadeorao Dhengekar</li>
+                  <li>Shri Sunil Mahadeorao Dhengekar</li>
+                  <li>Chiranjeev Shantanu Ravindra Dhengekar</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Women of the Family */}
+            <div className="family-side-card">
+              <div className="family-side-title-wrap">
+                <span className="family-side-tag">Dhengekar Family</span>
+                <h4>Women of the Family</h4>
+              </div>
+
+              <div className="family-group">
+                <h5>Matriarchs, Mothers &amp; Sisters</h5>
+                <ul className="family-name-list">
+                  <li>Smt. Sharda Ravindra Dhengekar</li>
+                  <li>Smt. Kavita Sanjay Dhengekar</li>
+                  <li>Kumari Vaishnavi Sanjay Dhengekar</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
