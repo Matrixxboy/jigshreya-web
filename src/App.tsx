@@ -1333,14 +1333,10 @@ export default function App() {
                 <span className="detail-label">Venue</span>
                 <span className="detail-value">Greenland Resort, Palsana-Baleshwar Rd, next to Sanskar Vidhya Sankul, Kadodara, Baleshwar, Gujarat 394317</span>
               </div>
-              <div className="invitation-detail-row">
-                <span className="detail-label">Warm Regards</span>
-                <span className="detail-value">The Patil Family </span>
-              </div>
             </div>
 
             <div className="invitation-signoff">
-              <span>✦ With Warm Regards — The Patil Family ✦</span>
+              <span>✦ With Warm Regards — The Patil Family & The Dhengekar Family ✦</span>
             </div>
           </div>
         </div>
