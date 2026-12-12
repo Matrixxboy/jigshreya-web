@@ -156,6 +156,7 @@ export default function App() {
   }
 
   const isUserMutedRef = useRef(false)
+  const shouldResumeAudioRef = useRef(false)
 
   const [currentSongIndex, setCurrentSongIndex] = useState(0)
   const [currentTime, setCurrentTime] = useState(0)
@@ -180,6 +181,7 @@ export default function App() {
     audio.src = PLAYLIST[index].audioSrc
     audio.currentTime = 0
     isUserMutedRef.current = false
+    shouldResumeAudioRef.current = false
     audio.play().then(() => {
       setIsPlayingAudio(true)
       showToast(`Playing ${PLAYLIST[index].title} 🎵`)
@@ -271,10 +273,36 @@ export default function App() {
     audio.addEventListener('durationchange', handleDurationChange)
 
     const tryStart = () => {
-      if (isUserMutedRef.current) return
+      if (isUserMutedRef.current || document.visibilityState !== 'visible') return
       audio.play().then(() => {
         setIsPlayingAudio(true)
       }).catch(() => { })
+    }
+
+    const pauseForInactivePage = () => {
+      if (!audio.paused) {
+        shouldResumeAudioRef.current = true
+        audio.pause()
+      }
+    }
+
+    const resumeForActivePage = () => {
+      if (
+        document.visibilityState !== 'visible' ||
+        !shouldResumeAudioRef.current ||
+        isUserMutedRef.current
+      ) return
+
+      shouldResumeAudioRef.current = false
+      audio.play().catch(() => { })
+    }
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        pauseForInactivePage()
+      } else {
+        resumeForActivePage()
+      }
     }
 
     tryStart()
@@ -297,9 +325,15 @@ export default function App() {
     window.addEventListener('scroll', handleFirstGesture)
     window.addEventListener('touchstart', handleFirstGesture)
     window.addEventListener('keydown', handleFirstGesture)
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    window.addEventListener('blur', pauseForInactivePage)
+    window.addEventListener('focus', resumeForActivePage)
 
     return () => {
       cleanupGestureListeners()
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+      window.removeEventListener('blur', pauseForInactivePage)
+      window.removeEventListener('focus', resumeForActivePage)
       audio.removeEventListener('play', handlePlay)
       audio.removeEventListener('pause', handlePause)
       audio.removeEventListener('ended', handleEnded)
@@ -367,10 +401,12 @@ export default function App() {
     if (!audio.paused) {
       audio.pause()
       isUserMutedRef.current = true
+      shouldResumeAudioRef.current = false
       setIsPlayingAudio(false)
       showToast('Music Paused ⏸')
     } else {
       isUserMutedRef.current = false
+      shouldResumeAudioRef.current = false
       audio.play().then(() => {
         setIsPlayingAudio(true)
         showToast(`Playing ${currentSong.title} 🎵`)
@@ -608,7 +644,7 @@ export default function App() {
     showToast('Address copied to clipboard!')
   }
 
-  const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Wedding of Avinash (Jignesh) & Palak (Shreya)')}&dates=20270104T134500Z/20270104T171500Z&details=${encodeURIComponent('Auspicious Shubh Vivah (Goraj Muhurat) of Avinash (Jignesh), son of Smt. Ushabai & Shri. Gyaneshwar Ramsingh Patil, and Palak (Shreya), daughter of Smt. Sharda & Shri. Ravindra Mahadeorao Dhengekar.')}&location=${encodeURIComponent('Greenland Resort, Palsana-Baleshwar Rd, next to Sanskar Vidhya Sankul, Kadodara, Baleshwar, Gujarat 394317')}`
+  const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Wedding of Jignesh (Avinash) & Shreya (Palak)')}&dates=20270104T134500Z/20270104T171500Z&details=${encodeURIComponent('Auspicious Shubh Vivah (Goraj Muhurat) of Jignesh (Avinash), son of Smt. Ushabai & Shri. Gyaneshwar Ramsingh Patil, and Shreya (Palak), daughter of Smt. Sharda & Shri. Ravindra Mahadeorao Dhengekar.')}&location=${encodeURIComponent('Greenland Resort, Palsana-Baleshwar Rd, next to Sanskar Vidhya Sankul, Kadodara, Baleshwar, Gujarat 394317')}`
 
   return (
     <>
@@ -926,11 +962,11 @@ export default function App() {
 
                 <div className="typo-block couple-hero" id="coupleHero">
                   <h1 className="couple-name bride-name" id="brideName">
-                    Avinash <span className="couple-aka">(Jignesh)</span>
+                    <strong>Jignesh</strong> <span className="couple-aka">(Avinash)</span>
                   </h1>
                   <div className="connector-amp" id="connectorAmp">&amp;</div>
                   <h1 className="couple-name groom-name" id="groomName">
-                    Palak <span className="couple-aka">(Shreya)</span>
+                    <strong>Shreya</strong> <span className="couple-aka">(Palak)</span>
                   </h1>
                 </div>
 
@@ -1160,7 +1196,7 @@ export default function App() {
             <div className="event-datetime">4 January 2027 (Monday)</div>
             <div className="event-time">Time : 8:00 PM onwards</div>
             <p className="event-desc">
-              A warm royal feast to honor Avinash (Jignesh) &amp; Palak (Shreya), surrounded by heartfelt blessings.
+              A warm royal feast to honor <strong>Jignesh</strong> (Avinash) &amp; <strong>Shreya</strong> (Palak), surrounded by heartfelt blessings.
             </p>
           </div>
 
@@ -1192,7 +1228,7 @@ export default function App() {
           <div className="story-card">
             <div className="story-year">Groom</div>
             <div className="story-content">
-              <h4>Avinash (Jignesh) — Aeronautical Engineer</h4>
+              <h4><strong>Jignesh</strong> <small className="banner-aka">(Avinash)</small> — Aeronautical Engineer</h4>
               <p>
                 Grandson of Late Shri. Ramsingh Mahadu Patil &amp; second son of Smt. Ushabai and Shri. Gyaneshwar Ramsingh Patil. Rooted in Devgaon (Chopda, Jalgaon) and residing in Limbayat, Surat.
               </p>
@@ -1202,7 +1238,7 @@ export default function App() {
           <div className="story-card">
             <div className="story-year">Bride</div>
             <div className="story-content">
-              <h4>Palak (Shreya) — MBA</h4>
+              <h4><strong>Shreya</strong> <small className="banner-aka">(Palak)</small> — MBA</h4>
               <p>
                 Granddaughter of Shri. Mahadeorao Nathuji Dhengekar &amp; beloved daughter of Smt. Sharda and Shri. Ravindra Mahadeorao Dhengekar, residing in Jolwa, Surat.
               </p>
@@ -1214,7 +1250,7 @@ export default function App() {
             <div className="story-content">
               <h4>Two Families, One Celebration</h4>
               <p>
-                On Monday, 4 January 2027 at 7:15 PM , the Patil &amp; Dhengekar families unite to bless Avinash &amp; Palak&apos;s lifelong journey together.
+                On Monday, 4 January 2027 at 7:15 PM , the Patil &amp; Dhengekar families unite to bless <strong>Jignesh</strong> &amp; <strong>Shreya</strong>&apos;s lifelong journey together.
               </p>
             </div>
           </div>
@@ -1297,15 +1333,15 @@ export default function App() {
             </p>
 
             <div className="invitation-couple-banner">
-              <span>Avinash <small className="banner-aka">(Jignesh)</small></span>
+              <span><strong>Jignesh</strong> <small className="banner-aka">(Avinash)</small></span>
               <span className="couple-banner-amp">&amp;</span>
-              <span>Palak <small className="banner-aka">(Shreya)</small></span>
+              <span><strong>Shreya</strong> <small className="banner-aka">(Palak)</small></span>
             </div>
 
             <div className="invitation-hosts-row">
               <div className="invitation-host-block">
                 <span className="host-role-tag">The Groom • Aeronautical Engineer</span>
-                <strong>Avinash (Jignesh) Patil</strong>
+                <strong><strong>Jignesh</strong> (Avinash) Patil</strong>
                 <span className="host-subline">Second son of Smt. Ushabai &amp; Shri. Gyaneshwar Ramsingh Patil</span>
                 <span className="host-subline">Grandson of Late Shri. Ramsingh Mahadu Patil</span>
                 <span className="host-subline">Native: Devgaon, Chopda, Jalgaon • Present: Limbayat, Surat</span>
@@ -1313,7 +1349,7 @@ export default function App() {
               <span className="invitation-host-amp">&amp;</span>
               <div className="invitation-host-block">
                 <span className="host-role-tag">The Bride • MBA</span>
-                <strong>Palak (Shreya) Dhengekar</strong>
+                <strong><strong>Shreya</strong> (Palak) Dhengekar</strong>
                 <span className="host-subline">Beloved daughter of Smt. Sharda &amp; Shri. Ravindra Mahadeorao Dhengekar</span>
                 <span className="host-subline">Granddaughter of Shri. Mahadeorao Nathuji Dhengekar</span>
                 <span className="host-subline">Residence: Jolwa, Surat</span>
@@ -1349,7 +1385,7 @@ export default function App() {
           </div>
           <div className="family-bal-manuhar pb-6">
             <span className="bal-manuhar-label">✦ Groom&apos;s Family ✦</span>
-            <span className="bal-manuhar-note">With warm regards &amp; blessings for Avinash (Jignesh) &amp; Palak (Shreya)</span>
+            <span className="bal-manuhar-note">With warm regards &amp; blessings for  <strong>Jignesh</strong> (Avinash)  &amp; <strong>Shreya</strong> (Palak)</span>
           </div>
           <div className="family-senior-banner">
             <span className="senior-label">Senior Family Member</span>
@@ -1405,7 +1441,7 @@ export default function App() {
 
           <div className="family-bal-manuhar pb-6">
             <span className="bal-manuhar-label">✦ Bride&apos;s Family ✦</span>
-            <span className="bal-manuhar-note">With warm regards &amp; blessings for Avinash (Jignesh) &amp; Palak (Shreya)</span>
+            <span className="bal-manuhar-note">With warm regards &amp; blessings for <strong>Jignesh</strong> (Avinash) &amp; <strong>Shreya</strong> (Palak)</span>
           </div>
           <div className="family-senior-banner">
             <span className="senior-label">Senior Family Member</span>
